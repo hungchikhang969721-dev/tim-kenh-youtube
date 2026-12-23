@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tìm kênh YouTube đột biến · Bản 26</title>
+<title>Tìm kênh YouTube đột biến · Bản 27</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0f1c;--panel:#111a2e;--box:#0d1526;--line:#25324d;--txt:#e8eefc;--mut:#8f9dbb;--a:#14b8a6;--b:#0ea5e9;--warn:#f59e0b;--bad:#fb7185}
 *{box-sizing:border-box} body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt)}
@@ -29,7 +29,7 @@ label{display:block;margin:8px 0;color:var(--mut)}
 input[type=text],input[type=number],input[type=password],textarea{width:100%;margin-top:4px;background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}
 input:focus,textarea:focus{outline:2px solid var(--a);border-color:transparent}
 textarea{resize:vertical} textarea#topic{min-height:96px}
-.must b{color:var(--warn)}.must input{border-color:var(--a)}#topicBox{margin-top:12px;border:1px solid var(--a);border-radius:10px;padding:12px;background:var(--box)}.tname{font-size:16px;font-weight:700;color:#5eead4}#terms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#terms button{border-radius:20px;padding:4px 12px}.addrow{display:flex;gap:8px}.addrow input{margin:0!important}.more{margin-top:12px;color:var(--mut)}.new{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:0 7px;font-size:11px;margin-left:6px}select{background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:320px}
+.must b{color:var(--warn)}.must input{border-color:var(--a)}#topicBox{margin-top:12px;border:1px solid var(--a);border-radius:10px;padding:12px;background:var(--box)}.tname{font-size:16px;font-weight:700;color:#5eead4}#terms,.chipset{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#terms button,.chipset button{border-radius:20px;padding:4px 12px}.addrow{display:flex;gap:8px}.addrow input{margin:0!important}.more{margin-top:12px;color:var(--mut)}.new{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:0 7px;font-size:11px;margin-left:6px}select{background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:320px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;gap:8px;margin-top:4px} .seg label{margin:0;cursor:pointer} .seg input{position:absolute;opacity:0}
 .seg span{display:block;border:1px solid var(--line);border-radius:20px;padding:7px 20px;background:var(--box)}
@@ -83,7 +83,7 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <body>
 <div class="app">
 <nav class="side">
-<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 26</div></div></div>
+<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 27</div></div></div>
 <button type="button" class="nav on" data-v="find"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4"/></svg>Tìm kênh</button>
 <button type="button" class="nav" data-v="trend"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Xu hướng</button>
 <button type="button" class="nav" data-v="res"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Kết quả</button>
@@ -98,20 +98,20 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <textarea id="query" rows="2" placeholder="Dán link kênh hoặc link video của chủ đề bạn muốn (mỗi dòng một link). Cũng có thể gõ từ khóa."></textarea>
 <label class="must">Từ khóa tổng của nguồn <b>(bắt buộc khi dán link)</b><input id="main" type="text" list="mains" placeholder="Nguồn này nói về gì? Ví dụ: chế tạo, nấu ăn, câu cá"></label><datalist id="mains"></datalist>
 <div id="topicBox" hidden><div class="tname" id="topicName"></div><div id="topicInfo"></div><div class="muted">Đồ vật, nội dung hay gặp ở kênh này. Bấm × để bỏ từ sai, gõ thêm từ còn thiếu.</div>
-<div id="terms"></div><div class="addrow"><input id="term" type="text" placeholder="Thêm từ, rồi nhấn Enter"><button type="button" id="addTerm">Thêm</button></div></div>
+<div id="terms"></div><div class="muted" id="tagInfo"></div><div id="tags" class="chipset"></div><div class="addrow"><input id="term" type="text" placeholder="Thêm từ hoặc #hashtag, rồi nhấn Enter"><button type="button" id="addTerm">Thêm</button></div></div>
 <details class="more"><summary>Bỏ video có từ này trong tiêu đề (không bắt buộc)</summary><input id="ban" type="text" placeholder="Ví dụ: review, unboxing"></details></div>
 <div class="box wide"><h3><span class="num">2</span>Kết quả cần lấy</h3>
 <div class="row"><label>Số kênh muốn có<input id="want" type="number" value="10"></label><label>Số video đúng chủ đề tối thiểu (trong 10 video dài mới nhất)<input id="tMin" type="number" min="1" max="10" value="3"></label><label>Độ giống tối thiểu so với link đã dán (%)<input id="sim" type="number" min="0" max="100" value="50"></label><div><label>Khu vực</label><div class="seg"><label><input type="radio" name="reg" id="rNoAsia" checked><span>Trừ châu Á</span></label><label><input type="radio" name="reg" id="rALL"><span>Toàn cầu</span></label></div></div></div></div>
 <div class="box wide"><h3><span class="num">3</span>Video được tính</h3>
-<div class="row five"><label>Dài từ (phút)<input id="durMin" type="number" value="5"></label><label>Đến (phút)<input id="durMax" type="number" value="45"></label><label>Đăng trong (ngày)<input id="days" type="number" value="90"></label><label>Tuổi kênh từ (ngày)<input id="ageMin" type="number" value="0"></label><label>Đến (0 = bỏ qua)<input id="ageMax" type="number" value="0"></label></div></div>
+<div class="row five"><label>Dài từ (phút)<input id="durMin" type="number" value="5"></label><label>Đến (phút)<input id="durMax" type="number" value="45"></label><label>Đăng trong (ngày)<input id="days" type="number" value="365"></label><label>Tuổi kênh từ (ngày)<input id="ageMin" type="number" value="0"></label><label>Đến (0 = bỏ qua)<input id="ageMax" type="number" value="0"></label></div></div>
 <div class="box wide"><h3><span class="num">4</span>Nhóm kênh và mức đột biến</h3>
 <table class="groups"><tr><th>Nhóm</th><th>Sub từ</th><th>Sub đến</th><th>Video đột biến từ (view)</th></tr>
 <tr><td>Kênh nhỏ</td><td><input id="sSubMin" type="number" value="1000" aria-label="Kênh nhỏ, sub từ"></td><td><input id="sSubMax" type="number" value="50000" aria-label="Kênh nhỏ, sub đến"></td><td><input id="sSpike" type="number" value="100000" aria-label="Kênh nhỏ, view đột biến"></td></tr>
 <tr><td>Kênh vừa</td><td class="auto" id="midFrom"></td><td class="auto" id="midTo"></td><td><input id="mView" type="number" value="200000" aria-label="Kênh vừa, view đột biến"></td></tr>
-<tr><td>Kênh lớn</td><td><input id="lSubMin" type="number" value="500000" aria-label="Kênh lớn, sub từ"></td><td><input id="lSubMax" type="number" value="3000000" aria-label="Kênh lớn, sub đến"></td><td><input id="lView" type="number" value="300000" aria-label="Kênh lớn, view đột biến"></td></tr></table>
-<div class="muted">Kênh vừa tự lấy khoảng sub nằm giữa kênh nhỏ và kênh lớn.</div></div>
+<tr><td>Kênh lớn</td><td><input id="lSubMin" type="number" value="500000" aria-label="Kênh lớn, sub từ"></td><td><input id="lSubMax" type="number" value="0" aria-label="Kênh lớn, sub đến"></td><td><input id="lView" type="number" value="300000" aria-label="Kênh lớn, view đột biến"></td></tr></table>
+<div class="muted">Kênh vừa tự lấy khoảng sub nằm giữa kênh nhỏ và kênh lớn. Kênh lớn, "Sub đến" bằng 0 là không giới hạn.</div></div>
 <div class="box wide"><h3><span class="num">5</span>Chống ăn may</h3>
-<label>Loại kênh có số video dài liên tiếp không đột biến (0 = bỏ qua)<input id="gap" type="number" value="10"></label><div class="muted">Video thường đăng dưới 7 ngày chưa tính.</div></div>
+<label>Loại kênh có số video dài liên tiếp không đột biến (0 = bỏ qua)<input id="gap" type="number" value="10"></label><div class="muted">Chỉ xét 90 ngày gần nhất, video đăng dưới 7 ngày chưa tính. Kênh lớn được nới gấp đôi số này.</div></div>
 </div></section>
 
 <section class="view" id="v-trend">
@@ -134,7 +134,7 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <label class="sw">Nhớ khóa trên máy này<input id="keep" type="checkbox" checked></label><button id="forget" type="button">Xóa khóa đã lưu</button>
 <div class="muted">Khóa chỉ dùng trong app này và chỉ gửi tới Google. Đừng bật "Nhớ khóa" trên máy dùng chung.</div></div>
 <div class="box wide"><h3><span class="num">2</span>Hạn mức tìm</h3>
-<label>Mức trần số lượt tìm mỗi lần<input id="budget" type="number" value="30"></label><div class="muted">YouTube cho 100 lượt tìm mỗi ngày.</div></div>
+<label>Mức trần số lượt tìm mỗi lần<input id="budget" type="number" value="45"></label><div class="muted">YouTube cho 100 lượt tìm mỗi ngày.</div></div>
 </div></section>
 </main>
 <aside class="runp">
@@ -164,7 +164,7 @@ function toChannel(x){const s=x.statistics||{};return{id:x.id,title:x.snippet.ti
   uploads:x.contentDetails.relatedPlaylists.uploads,handle:x.snippet.customUrl||'',country:x.snippet.country||'',
   created:(x.snippet.publishedAt||'').slice(0,10),views:num(s.viewCount),avatar:(x.snippet.thumbnails&&x.snippet.thumbnails.default&&x.snippet.thumbnails.default.url)||''}}
 function inScope(v,c,now){return !v.live&&v.views!==null&&v.sec>=c.durMin*60&&v.sec<=c.durMax*60&&now-Date.parse(v.published)<=c.days*864e5}
-function groupOf(subs,c){if(subs===null)return null;if(subs>=c.sSubMin&&subs<=c.sSubMax)return'small';if(subs>=c.lSubMin&&subs<=c.lSubMax)return'large';if(c.mView&&subs>c.sSubMax&&subs<c.lSubMin)return'mid';return null}
+function groupOf(subs,c){if(subs===null)return null;if(subs>=c.sSubMin&&subs<=c.sSubMax)return'small';if(subs>=c.lSubMin&&(!c.lSubMax||subs<=c.lSubMax))return'large';if(c.mView&&subs>c.sSubMax&&subs<c.lSubMin)return'mid';return null}
 const minViews=(g,c)=>g==='large'?c.lView:g==='mid'?c.mView:c.sSpike;
 /* Chỉ so ngưỡng trên số gốc, không tạo chỉ số mới */
 function channelOk(ch,c,now){const age=(now-Date.parse(ch.created))/864e5;
@@ -176,7 +176,7 @@ function channelOk(ch,c,now){const age=(now-Date.parse(ch.created))/864e5;
 function gapRun(list,min,now){let run=0,best=0;
   for(const v of[...list].sort((a,b)=>Date.parse(a.published)-Date.parse(b.published))){
     if(v.views>=min){run=0;continue}
-    if(now-Date.parse(v.published)<7*864e5)continue;best=Math.max(best,++run)}
+    const age=now-Date.parse(v.published);if(age<7*864e5||age>90*864e5)continue;best=Math.max(best,++run)}
   return best}
 function judge(ch,videos,c,now){
   const list=videos.filter(v=>inScope(v,c,now)).sort((a,b)=>Date.parse(a.published)-Date.parse(b.published));
@@ -185,7 +185,7 @@ function judge(ch,videos,c,now){
   const hits=list.filter(v=>v.views>=min);
   if(!group)why=ch.subs===null?'Kênh ẩn số sub':'Số sub ngoài các nhóm';
   else if(!hits.length)why='Không có video đột biến từ '+min.toLocaleString('vi-VN')+' view';
-  else if(c.gap&&gapRun(list,min,now)>=c.gap)why='Có '+gapRun(list,min,now)+' video liên tiếp không đột biến';
+  else if(c.gap&&gapRun(list,min,now)>=c.gap*(group==='large'?2:1))why='Có '+gapRun(list,min,now)+' video liên tiếp không đột biến';
   else pass=true;
   return{ch,group,pass,why,list,min}}
 
@@ -249,6 +249,21 @@ function topicTerms(videos,ch,limit=20){
     if(t.length<3||/^[\d ]+$/.test(t)||STOP.has(t)||names.some(x=>bare.includes(x)))continue;n.set(t,(n.get(t)||0)+1)}
   const all=[...n].sort((a,b)=>b[1]-a[1]||b[0].split(' ').length-a[0].split(' ').length),often=all.filter(x=>x[1]>=2);
   return(often.length?often:all).slice(0,limit).map(x=>x[0])}
+/* ===== Hashtag: tách chữ viết liền (#diyprojects -> diy projects), đếm, rút từ khóa và chủ đề liên quan ===== */
+const VOCAB=new Set(),learn=text=>{for(const w of words(text))if(w.length>1)VOCAB.add(fold(w))};
+function splitTag(h){const raw=h.replace(/^#/,'').replace(/_/g,' ');
+  const camel=raw.replace(/([\p{Ll}\p{N}])(\p{Lu})/gu,'$1 $2').replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu,'$1 $2');if(camel.includes(' '))return norm(camel);
+  const t=fold(norm(raw));if(VOCAB.has(t)||t.length>40||!/^[a-z0-9]+$/.test(t))return norm(raw);
+  /* Ít mảnh nhất, mọi mảnh đều là từ đã biết */
+  const best=[[]];for(let i=1;i<=t.length;i++)for(let j=Math.max(0,i-16);j<i;j++){const w=t.slice(j,i);if(best[j]&&(w.length>2||w==='i'||w==='a'&&j===0||/^(to|of|in|my|rc|cnc|ev)$/.test(w))&&VOCAB.has(w)&&(!best[i]||best[j].length+1<best[i].length))best[i]=[...best[j],w]}
+  return best[t.length]?best[t.length].join(' '):norm(raw)}
+const TAGNOISE=new Set('shorts,short,youtube,youtubeshorts,shortsvideo,shortsfeed,ytshorts,viral,viralvideo,viralshorts,trending,trend,fyp,foryou,foryoupage,video,videos,explore,reels,tiktok,subscribe,like,follow,new,love,amazing,satisfying,funny,ad,sponsored,xuhuong,tiktokvideo'.split(','));
+/* Hashtag hay dùng: đếm theo số video. Kênh không dùng hashtag thì lấy thẻ tag ẩn thay thế */
+function tagStats(items){const count=pick=>{const m=new Map();for(const{v,names}of items)for(const t of new Set(pick(v))){const k=fold(norm(t)).replace(/ /g,'');
+      if(k.length<3||TAGNOISE.has(k)||[...names].some(n=>n.length>3&&k.includes(n)))continue;const o=m.get(k)||{k,n:0,s:'#'+t.replace(/^#/,'').replace(/\s+/g,'')};o.n++;m.set(k,o)}return[...m.values()].sort((a,b)=>b.n-a.n)};
+  const real=count(v=>v.hashtags||[]),min=items.length>=10?2:1,often=real.filter(x=>x.n>=min);
+  if(often.length)return{list:often.slice(0,14),hidden:false};
+  return{list:count(v=>v.tags||[]).filter(x=>x.n>=min&&words(splitTag(x.s)).length<4&&x.k.length<24).slice(0,10),hidden:true}}
 /* ===== Nhận chủ đề từ kênh mẫu và chấm độ giống, không dùng AI hay dịch vụ trả phí ===== */
 /* Khớp cả cụm từ liền nhau; gõ không dấu vẫn khớp chữ có dấu */
 function hasWord(text,w){const k=norm(w);let t=norm(text);if(!k)return false;
@@ -256,7 +271,7 @@ function hasWord(text,w){const k=norm(w);let t=norm(text);if(!k)return false;
   if(fold(k)===k)t=fold(t);return(' '+t+' ').includes(' '+k+' ')}
 const fold=t=>t.normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
 /* Từ quá chung trong tiêu đề YouTube, không nói lên chủ đề */
-const GENERIC=new Set(`a an the and or but of to in on at by for from with without into over under vs is are was were be been being do does did have has had having can could will would should may might must not no yes if then than that this these those it its he she they we you i my your his her our their me him them us who what when where why how which all any every each some more most much many very just only also still even ever never again out up down off here there now one two three four five six seven eight nine ten first last next new old big small huge giant tiny best worst top great good bad better amazing awesome incredible insane crazy epic ultimate perfect easy simple quick fast real really actually finally video videos youtube channel shorts short episode ep part full official live stream subscribe watch viral trending day days week weeks month months year years hour hours minute minutes time today make makes making made get gets getting got go goes going went try tried trying use used using need needs want wants thing things way ways people world secret secrets tip tips trick tricks idea ideas dont cant wont im ive like look see know think say said happened happens everyone nobody something nothing anything everything free money cost expensive cheap budget 24 100
+const GENERIC=new Set(`a an the and or but of to in on at by for from with without into over under vs is are was were be been being do does did have has had having can could will would should may might must not no yes if then than that this these those it its he she they we you i my your his her our their me him them us who what when where why how which all any every each some more most much many very just only also still even ever never again out up down off here there now one two three four five six seven eight nine ten first last next new old big small huge giant tiny best worst top great good bad better amazing awesome incredible insane crazy epic ultimate perfect easy simple quick fast real really actually finally video videos youtube channel shorts short episode ep part full official live stream subscribe watch viral trending day days week weeks month months year years hour hours minute minutes time today make makes making made get gets getting got go goes going went try tried trying use used using need needs want wants thing things way ways people world secret secrets tip tips trick tricks idea ideas dont cant wont im ive like look see know think say said happened happens everyone nobody something nothing anything everything project projects hack hacks free money cost expensive cheap budget 24 100
 el la los las un una unos unas de del y o en con por para que como es son fue mi tu su se no si lo al mas muy este esta esto estos estas hacer hago hice hizo mejor mejores peor nuevo nueva gran grande todo todos toda todas dia dias ano anos hora horas parte sin sobre asi cuando donde
 der die das und ein eine mit von zu im ist le les des du et est une dans pour avec sur um uma os as e do da dos das em com por mais
 cac cua mot va cho voi nay nhung khi duoc khong la co trong nguoi toi ban minh rat nhat cach lam sao gi da se bang den tu hay moi ngay`.split(/\s+/));
@@ -272,7 +287,7 @@ function feats(text){const w=words(text),out=new Map(),viet=VIET.test(norm(text)
 /* Tiêu đề tính 1, thẻ tag chỉ tính 0,4 vì hay bị nhồi từ không liên quan */
 function videoFeats(v,names){const out=new Map(),skip=k=>k.split(' ').some(x=>names.has(x));
   for(const[k,s]of feats(v.title.replace(/#\S+/g,' ')))if(!skip(k))out.set(k,{x:1,s});
-  for(const t of[...(v.tags||[]).slice(0,40),...(v.hashtags||[]).map(h=>h.slice(1).replace(/_/g,' '))])for(const[k,s]of feats(t))if(!skip(k)&&!out.has(k))out.set(k,{x:.4,s});
+  for(const t of[...(v.tags||[]).slice(0,40),...(v.hashtags||[]).map(splitTag)])for(const[k,s]of feats(t))if(!skip(k)&&!out.has(k))out.set(k,{x:.4,s});
   return out}
 /* Tên kênh hay lặp trong tiêu đề và thẻ: bỏ, trừ khi từ đó cũng là chủ đề thật (xuất hiện ở nhiều tiêu đề) */
 function nameWords(ch,list){const raw=[...words(ch.title||''),...words(String(ch.handle||'').replace(/^@/,'').replace(/[._-]/g,' '))].map(stem).filter(x=>x.length>2);
@@ -292,12 +307,13 @@ const relOf=(f,terms)=>{let r=0,title=false;for(const[k,{x}]of f){const t=terms.
 function cosine(terms,vec,idf){let dot=0,a=0,b=0;for(const t of terms.values())a+=t.w*t.w;
   for(const[k,o]of vec){const w=o.w*idf(k)*(k.includes(' ')?1.4:1);b+=w*w;const t=terms.get(k);if(t)dot+=t.w*w}return a&&b?dot/Math.sqrt(a*b):0}
 /* sources: [{ch,videos}] */
-function buildProfile(sources,bg){const idf=background(bg||[]),items=[],topics=[];let terms=new Map();
+function buildProfile(sources,bg){for(const x of sources)for(const v of x.videos){learn(v.title);for(const t of v.tags||[])learn(t)}
+  const idf=background(bg||[]),items=[],topics=[];let terms=new Map();
   for(const{ch,videos}of sources){const names=nameWords(ch,videos),t=weigh(videos,names,idf);
     for(const[k,o]of t){const e=terms.get(k);if(e)e.w+=o.w/sources.length;else terms.set(k,{w:o.w/sources.length,s:o.s,n:o.n})}
     for(const v of videos)items.push({v,names});topics.push(...(ch.topics||[]))}
   terms=new Map([...terms].sort((a,b)=>b[1].w-a[1].w).slice(0,60));
-  const p={idf,terms,items,topics:unique(topics),cats:catsOf(items.map(i=>i.v))};calibrate(p);return p}
+  const p={idf,terms,items,topics:unique(topics),cats:catsOf(items.map(i=>i.v)),tags:tagStats(items)};calibrate(p);return p}
 /* Tự chấm: chia đôi video của kênh mẫu, nửa này nhận ra nửa kia được bao nhiêu thì lấy làm mốc 100% */
 function calibrate(p){const rel=p.items.map(i=>relOf(videoFeats(i.v,i.names),p.terms));
   p.limit=Math.max(median(rel.filter(x=>x>0))*.5,1e-9);
@@ -323,8 +339,9 @@ function similarity(ch,list,p,ban=[]){const last=newest(list,20),names=nameWords
   if(p.keywords)return{score:last.length?Math.round(last.filter(good).length/last.length*100):0,n:n10,of:ten.length};
   const cov=themeShare(last.filter(ok),p.theme)*(last.filter(ok).length/(last.length||1)),vec=vector(last,names);
   let kinds=0;for(const x of objects(p,40)){const o=vec.get(x.k);if(o&&o.w>=.4/last.length)kinds++}
+  const mine=new Set(last.flatMap(v=>[...(v.hashtags||[]),...(p.tags.hidden?v.tags||[]:[])]).map(h=>fold(norm(h)).replace(/ /g,''))),common=p.tags.list.filter(x=>mine.has(x.k));kinds+=common.length;
   const cos=cosine(p.terms,vec,p.idf),cat=catsOf(last);let same=0;for(const[k,w]of cat)same+=Math.min(w,p.cats.get(k)||0);
-  return{score:Math.round(65*Math.min(1,cov/Math.max(.5,Math.min(.8,p.share)))+30*Math.min(1,cos/.35)*Math.min(1,kinds/4)+5*same),n:n10,of:ten.length}}
+  return{score:Math.round(65*Math.min(1,cov/Math.max(.5,Math.min(.8,p.share)))+30*Math.min(1,cos/.35)*Math.min(1,kinds/4)+5*same),n:n10+Math.min(n10,ten.filter(v=>ok(v)&&themeHit(v,p.theme)===.7).length),of:ten.length,common:common.map(x=>x.s).slice(0,5)}}
 /* ===== Từ khóa tổng: người dùng cho biết chủ đề, tool hiểu ra cách nói tương đương ở tiếng Anh, Tây Ban Nha, Việt =====
    a: tên gọi người dùng hay gõ · w: dấu hiệu trong tiêu đề · weak: dấu hiệu yếu, mất tác dụng nếu tiêu đề thuộc chủ đề khác · q: câu tìm và từ ghép với đồ vật */
 const THEMES=[
@@ -353,7 +370,8 @@ const THEMES=[
 {n:'Lịch sử / tài liệu',a:'lịch sử,phim tài liệu,chiến tranh,history,documentary,war,historia,documental',w:'history,historical,documentary,ancient,empire,war,ww2,medieval,roman,historia,documental,guerra,lịch sử,chiến tranh,tài liệu',weak:'king,battle,lost,story',q:{en:['history documentary','ancient history','history of','history','documentary'],es:['documental historia','historia','historia de','historia','documental'],vi:['lịch sử','phim tài liệu','lịch sử','lịch sử','tài liệu']}},
 {n:'Kinh dị / bí ẩn',a:'kinh dị,bí ẩn,ma,truyện ma,vụ án,horror,scary,mystery,true crime,terror,misterio',w:'horror,scary,ghost,haunted,paranormal,mystery,true crime,murder,creepy,terror,misterio,fantasma,kinh dị,truyện ma,bí ẩn,vụ án',weak:'dark,disturbing,case',q:{en:['scary stories','true crime','scary','horror','mystery'],es:['historias de terror','misterio','terror','terror','misterio'],vi:['truyện ma','bí ẩn','kinh dị','kinh dị','bí ẩn']}}
 ];
-for(const t of THEMES){for(const k of['a','w','weak'])t[k]=t[k].split(',');t.strong=new Set(t.w)}
+for(const t of THEMES){for(const k of['a','w','weak'])t[k]=t[k].split(',');for(const w of[...t.a,...t.w,...t.weak])learn(w)}
+for(const w of GENERIC)if(w.length>2)VOCAB.add(w);learn('project projects hack hacks machine machines engine tool tools idea ideas metal wood woodworking welding workshop garage electric motor bike bikes car cars go kart robot craft crafts life lover lovers easy home made creative amazing satisfying mechanic mechanical engineer engineering science experiment farm garden recipe recipes street review daily fast')
 /* Tìm chủ đề khớp với từ khóa tổng; nhiều chủ đề khớp thì lấy tên gọi dài nhất */
 function themeOf(text){const parts=text.split(/[,;]/).map(x=>x.trim()).filter(x=>norm(x)),found=[],own=[];
   for(const p of parts){let best=null,len=0;const k=fold(norm(p));
@@ -361,17 +379,19 @@ function themeOf(text){const parts=text.split(/[,;]/).map(x=>x.trim()).filter(x=
     if(best){if(!found.includes(best))found.push(best)}else own.push(p)}
   return parts.length?{text:text.trim(),known:found,own}:null}
 const hitsAny=(title,list)=>list.some(w=>hasWord(title,w));
-/* 1: tiêu đề đúng chủ đề tổng · 0,5: chỉ có ở cả thẻ tag lẫn mô tả · 0: không */
+/* 1: tiêu đề đúng chủ đề tổng · 0,7: hashtag đúng chủ đề · 0,5: có ở cả thẻ tag lẫn mô tả · 0: không */
 function themeHit(v,th){
   if(th.own.length){const has=new Set(words(v.title).map(stem));if(th.own.some(o=>hasWord(v.title,o)||words(o).map(stem).every(x=>has.has(x))))return 1}
   for(const t of th.known){if(hitsAny(v.title,t.w)&&!(t.n==='Chế tạo / DIY'&&otherField(v.title,th,true)))return 1;
     if(hitsAny(v.title,t.weak)&&!otherField(v.title,th,false))return 1}
-  const list=[...th.own,...th.known.flatMap(t=>t.w)],tags=(v.tags||[]).join(' , ')+' '+(v.hashtags||[]).join(' ');
+  const list=[...th.own,...th.known.flatMap(t=>[...t.w,...t.a])],tags=(v.tags||[]).join(' , ');
+  if((v.hashtags||[]).some(h=>hitsAny(splitTag(h),[...list,...th.known.flatMap(t=>t.n==='Chế tạo / DIY'?['homemade','handmade','build']:[])]))&&!otherField(v.title,th,false))return.7;
   return hitsAny(tags,list)&&hitsAny((v.desc||'').slice(0,300),list)&&!otherField(v.title,th,false)?.5:0}
 /* "Homemade pizza", "I built a castle in Minecraft" không phải chế tạo: các lĩnh vực này thắng dấu hiệu chế tạo */
 const FIELD_FIRST=new Set(['Nấu ăn / ẩm thực','Ăn uống / thử món','Chơi game','Trang trí / nội thất','Thủ công','Làm đẹp / thời trang','Kiếm tiền / tài chính']);
 const otherField=(title,th)=>THEMES.some(t=>FIELD_FIRST.has(t.n)&&!th.known.includes(t)&&hitsAny(title,t.w));
-const themeShare=(list,th)=>list.length?list.reduce((s,v)=>s+themeHit(v,th),0)/list.length:0;
+/* Hashtag và thẻ chỉ bổ sung cho tiêu đề (tối đa gấp đôi), vì nhiều kênh gắn #diy vào video không liên quan */
+function themeShare(list,th){let t=0,h=0;for(const v of list){const x=themeHit(v,th);if(x===1)t++;else h+=x}const n=list.length||1;return Math.min(1,t/n+Math.min(t/n+.1,h/n))}
 /* Gắn từ khóa tổng vào hồ sơ kênh mẫu; trả về câu nhắc nếu từ đó không dùng được */
 function setTheme(p,text){const th=themeOf(text);p.theme=null;if(!th)return'Hãy điền Từ khóa tổng của nguồn, ví dụ: chế tạo, nấu ăn, câu cá.';
   p.theme=th;p.share=themeShare(p.items.map(i=>i.v),th);
@@ -382,15 +402,26 @@ function isThemeWord(k,p){if(!p.theme)return false;const l=[...p.theme.own,...p.
 const objects=(p,n)=>mainTerms(p,40).filter(x=>!isThemeWord(x.k,p)).slice(0,n);
 /* Từ khóa hiện cho người dùng: bỏ từ đơn đã nằm trong cụm từ mạnh hơn hoặc gần bằng */
 function mainTerms(p,limit=12){const out=[];for(const[k,t]of p.terms){if(out.some(o=>o.k.split(' ').includes(k)||k.split(' ').includes(o.k)&&o.t.w>t.w*2))continue;out.push({k,t});if(out.length>=limit)break}return out}
+/* Chủ đề mà hashtag cho thấy, để đối chiếu với Từ khóa tổng */
+function tagTheme(p){let best=null,top=0;for(const t of THEMES){const n=p.tags.list.filter(x=>hitsAny(splitTag(x.s),[...t.w,...t.a])).reduce((s,x)=>s+x.n,0);if(n>top){top=n;best=t}}return best}
+const onTheme=(x,th)=>hitsAny(splitTag(x),[...th.own,...th.known.flatMap(t=>[...t.w,...t.a])]);
+/* Hashtag liên quan: đi cùng video đúng chủ đề của ít nhất 2 kênh khác nhau vừa tìm được */
+function relatedTags(videos,p,used,limit=4){const m=new Map(),seen=new Set(used.map(x=>fold(norm(x)).replace(/ /g,''))),src=new Set(p.tags.list.map(x=>x.k));
+  for(const v of videos){if(!v||themeHit(v,p.theme)!==1)continue;const near=(v.hashtags||[]).some(h=>src.has(fold(norm(h)).replace(/ /g,'')));
+    for(const h of new Set(v.hashtags||[])){const k=fold(norm(h)).replace(/ /g,'');if(k.length<3||TAGNOISE.has(k)||seen.has(k)||(p.tagsOff||[]).includes(k))continue;const o=m.get(k)||{s:h,ch:new Set(),w:0};o.ch.add(v.channelId);o.w+=near?2:1;m.set(k,o)}}
+  return[...m.values()].filter(o=>o.ch.size>1).sort((a,b)=>b.ch.size-a.ch.size||b.w-a.w).slice(0,limit).map(o=>o.s)}
 /* Câu tìm: luôn gắn chủ đề tổng với đồ vật, ví dụ "i built hoverboard", để không lạc sang kênh chỉ nói về đồ vật đó */
 function searchWords(p,lang){const th=p.theme,own=unique([...p.terms.values()].map(t=>t.own).filter(Boolean)),obj=objects(p,8).filter(x=>!x.t.own).map(x=>x.t.s),out=[];
   const q=th.known.map(t=>t.q[lang]||t.q.en)[0],pure=q?q.slice(0,2):th.own.slice(0,2),verbs=q?q.slice(2):[th.own[0]];
   const join=(v,o)=>hasWord(o,v)?o:v+' '+o;
   out.push(pure[0],...own.slice(0,2).map((o,i)=>join(verbs[i%verbs.length],o)),...obj.slice(0,3).map((o,i)=>join(verbs[i%verbs.length],o)));
+  /* Hashtag đúng chủ đề trước, rồi hashtag dùng nhiều nhất ghép với chủ đề */
+  const hs=[...p.tags.list.filter(x=>onTheme(x.s,th)),...p.tags.list.filter(x=>!onTheme(x.s,th))].slice(0,3).map((x,i)=>onTheme(x.s,th)?x.s:join(verbs[i%verbs.length],splitTag(x.s)));
+  hs.forEach((h,i)=>out.splice(1+i*2,0,h));
   if(pure[1])out.push(pure[1]);if(th.known.length&&th.own.length)out.splice(1,0,th.own[0]);
   const top=[...p.items].filter(i=>themeHit(i.v,th)===1).sort((a,b)=>b.v.views-a.v.views)[0];
   if(top)out.push(top.v.title.replace(/#\S+/g,' ').replace(/[^\p{L}\p{M}\p{N}' ]+/gu,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,9).join(' '));
-  return unique(out.filter(Boolean)).slice(0,6)}
+  return unique(out.filter(Boolean)).slice(0,8)}
 const pickTop=(rows,n)=>[...rows].sort((a,b)=>(b.score||0)-(a.score||0)||(b.freq||0)-(a.freq||0)||(b.subs||0)-(a.subs||0)).slice(0,n);
 /* Tìm kênh từ một link: kênh, video, hoặc link tên riêng /c/ten */
 async function openSource(api,p){
@@ -417,12 +448,14 @@ async function analyze(api,inputs,log){const sources=[];
 /* Chỉ giữ kênh vừa đạt tiêu chí cũ, vừa đủ giống chủ đề */
 async function findSimilar(api,words,prof,c,now,log,ctl={}){
   const skip=new Set(c.skip||[]);
-  const same=x=>{if(skip.has(x.ch.id))return false;const m=similarity(x.ch,x.list,prof,c.ban);x.score=m.score;x.match=m.n+'/'+m.of+' video dài mới nhất đúng chủ đề';return m.n>0&&m.n>=c.tMin&&m.score>=c.sim};
+  const same=x=>{if(skip.has(x.ch.id))return false;const m=similarity(x.ch,x.list,prof,c.ban);x.score=m.score;x.match=m.n+'/'+m.of+' video dài mới nhất đúng chủ đề'+(m.common&&m.common.length?' · hashtag trùng: '+m.common.join(' '):'');return m.n>0&&m.n>=Math.min(c.tMin,Math.max(1,Math.ceil(m.of/2)))&&m.score>=c.sim};
   const inner=Object.create(ctl);
   Object.defineProperty(inner,'stop',{get:()=>ctl.stop,set:v=>{ctl.stop=v}});
   inner.result=x=>{if(statusOf(x)&&same(x))ctl.result&&ctl.result(x)};
   const r=await runKeywords(api,words,{...c,prof},now,log,inner);
-  return{...r,checked:r.results.length,passed:r.results.filter(statusOf).length,results:r.results.filter(x=>statusOf(x)&&same(x))}}
+  const good=r.results.filter(statusOf).filter(x=>!skip.has(x.ch.id)),results=good.filter(same);
+  r.drop.spike+=r.results.filter(x=>!statusOf(x)).length;r.drop.topic=good.length-results.length;
+  return{...r,checked:r.results.length,results}}
 const ES='ES MX AR CO CL PE VE EC GT DO BO HN PY SV NI PR CR PA UY'.split(' '),EN='US GB CA AU NZ IE JM MT'.split(' ');
 const ASIA='AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE'.split(' ');
 async function runKeywords(api,words,c,now,log,ctl={}){
@@ -430,6 +463,7 @@ async function runKeywords(api,words,c,now,log,ctl={}){
   const region=c.region===undefined?'VN':c.region,lang={VN:'vi',JP:'ja',KR:'ko',TH:'th',ID:'id',US:'en',GB:'en'}[region];
   const place=region?{regionCode:region,...(lang&&{relevanceLanguage:lang})}:{};
   const markets=c.markets||[],es=ES;
+  let grown=false;const drop={sub:0,asia:0,spike:0,topic:0};
   const turns={},freq=new Map();
   /* Tiếng Anh tìm ở nước nói tiếng Anh, tiếng Tây Ban Nha ở nước nói tiếng Tây Ban Nha; không rõ thì luân phiên hai nhóm và không ép ngôn ngữ */
   const langOf=q=>{const w=' '+norm(q)+' ';if(c.lang)return c.lang;
@@ -456,6 +490,9 @@ async function runKeywords(api,words,c,now,log,ctl={}){
   while(spent<budget){
     if(ctl.stop){ctl.stop=false;stopped='Bạn đã dừng tìm, bảng chỉ gồm phần đã quét.';break}
     progress('search',spent,budget);
+    if(c.prof&&c.prof.theme&&!grown&&(spent>=Math.floor(budget/2)||!queue.length&&!next.length&&spent)){grown=true;await readNew();
+      const more=relatedTags([...videos.values()],c.prof,used);for(const w of more){seenWord.add(w.toLowerCase());used.push(w)}
+      if(more.length)queue=interleave([interleave(more.map(jobsFor)),queue])}
     if(!queue.length){
       if(next.length){queue=next;next=[]}
       else{ if(!c.expand)break;
@@ -474,7 +511,8 @@ async function runKeywords(api,words,c,now,log,ctl={}){
   const all=[...videos.values()].filter(Boolean),hot=all.filter(isHot);
   const channels=[];for(const g of chunks([...new Set(hot.map(v=>v.channelId))],50))channels.push(...await getChannels(api,{id:g.join(',')}));
   const inMarket=ch=>c.noAsia?!ASIA.includes(ch.country):!markets.length||!ch.country||markets.includes(ch.country);
-  const candidates=channels.filter(ch=>inMarket(ch)).filter(ch=>{const g=groupOf(ch.subs,c);return g&&channelOk(ch,c,now)&&hot.some(v=>v.channelId===ch.id&&v.views>=minViews(g,c))});
+  const candidates=channels.filter(ch=>{if(!inMarket(ch)){drop.asia++;return false}const g=groupOf(ch.subs,c);if(!g||!channelOk(ch,c,now)){drop.sub++;return false}
+    if(!hot.some(v=>v.channelId===ch.id&&v.views>=minViews(g,c))){drop.spike++;return false}return true});
   const results=[],failed=[];let n=0;
   for(const ch of candidates){
     if(ctl.stop){stopped='Bạn đã dừng, còn '+(candidates.length-n)+' kênh chưa kiểm.';break}
@@ -482,7 +520,7 @@ async function runKeywords(api,words,c,now,log,ctl={}){
     log('Đang kiểm kênh '+(++n)+'/'+candidates.length+': '+ch.title);
     try{const u=await uploads(api,ch,c,now),x={...judge(ch,u.videos,c,now),truncated:u.truncated,freq:(freq.get(ch.id)||new Set()).size};results.push(x);ctl.result&&ctl.result(x)}
     catch(e){if(/quota|rateLimit/i.test(e.reason||'')){stopped='Hết hạn mức, còn '+(candidates.length-n+1)+' kênh chưa kiểm.';break}failed.push(ch.title)}}
-  return{results,found:all.length,stopped,words:used,failed}}
+  return{results,found:all.length,stopped,words:used,failed,drop}}
 /* Chỉ kênh thỏa mọi tiêu chí mới vào bảng */
 const statusOf=r=>r.pass?'Đạt':null;
 /* Tên chủ đề do YouTube gắn cho kênh (đường dẫn Wikipedia), dịch sang tiếng Việt; tên lạ giữ nguyên */
@@ -578,7 +616,7 @@ function viError(e){const t=(e.reason||'')+' '+(e.message||'');
 /* Đọc các ô số; trả về câu nhắc nếu có ô trống hoặc sai */
 const FIELDS={want:'Số kênh muốn có',tMin:'Số video đúng chủ đề tối thiểu',sim:'Độ giống tối thiểu',durMin:'Dài từ',durMax:'Dài đến',days:'Đăng trong',ageMin:'Tuổi kênh từ',ageMax:'Tuổi kênh đến',sSubMin:'Kênh nhỏ, sub từ',sSubMax:'Kênh nhỏ, sub đến',sSpike:'Kênh nhỏ, view đột biến',mView:'Kênh vừa, view đột biến',lSubMin:'Kênh lớn, sub từ',lSubMax:'Kênh lớn, sub đến',lView:'Kênh lớn, view đột biến',gap:'Chống ăn may',budget:'Mức trần số lượt tìm'};
 function readFields(){const c={};for(const k in FIELDS){const t=$(k).value.trim(),n=Number(t);if(!t||!(n>=0))return{error:'Ô "'+FIELDS[k]+'" đang trống hoặc sai. Hãy điền số từ 0 trở lên.'};c[k]=n}
-  for(const[a,b]of[['durMin','durMax'],['sSubMin','sSubMax'],['sSubMax','lSubMin'],['lSubMin','lSubMax']])if(c[a]>c[b])return{error:'"'+FIELDS[a]+'" phải nhỏ hơn hoặc bằng "'+FIELDS[b]+'".'};
+  for(const[a,b]of[['durMin','durMax'],['sSubMin','sSubMax'],['sSubMax','lSubMin'],['lSubMin','lSubMax']])if(c[a]>c[b]&&!(b==='lSubMax'&&!c[b]))return{error:'"'+FIELDS[a]+'" phải nhỏ hơn hoặc bằng "'+FIELDS[b]+'".'};
   if(!c.days||!c.budget||!c.want)return{error:'Số kênh, số ngày và số lượt tìm phải lớn hơn 0.'};if(c.tMin>10)return{error:'Số video đúng chủ đề tối đa là 10.'};return{c}}
 /* Chủ đề đã nhận ra từ link, chờ người dùng xem lại */
 let topic=null;
@@ -587,13 +625,16 @@ function resetTopic(){topic=null;$('topicBox').hidden=true;$('run').textContent=
 function showTopic(){const p=topic.prof,n=p.items.length;$('topicBox').hidden=false;$('run').textContent='▶ Đúng chủ đề, tìm kênh';
   $('topicName').textContent=topic.names.join(', ')+' · Chủ đề: '+(p.theme?[...p.theme.known.map(t=>t.n),...p.theme.own].join(' + '):'chưa rõ');
   $('topicInfo').textContent=p.theme?'Khoảng '+Math.round(p.share*n)+'/'+n+' video của kênh mẫu có dấu hiệu chủ đề này trong tiêu đề.'+(p.share<.2?' Hơi ít, hãy xem lại Từ khóa tổng.':''):'';
-  $('terms').replaceChildren(...objects(p,14).map(({k,t})=>el('button',{type:'button',title:'Bấm để bỏ từ này',onclick:()=>{dropTerm(p,k);showTopic()}},(t.own||t.s)+' ×')))}
+  $('terms').replaceChildren(...objects(p,14).map(({k,t})=>el('button',{type:'button',title:'Bấm để bỏ từ này',onclick:()=>{dropTerm(p,k);showTopic()}},(t.own||t.s)+' ×')));showTags()}
+function showTags(){const p=topic.prof,g=p.tags,t=tagTheme(p),n=p.items.length;
+  $('tagInfo').textContent=!g.list.length?'Kênh này không dùng hashtag hay thẻ nào lặp lại. Bạn có thể tự thêm #hashtag.':(g.hidden?'Kênh này không dùng hashtag, lấy thẻ tag ẩn thay thế':'Hashtag hay dùng nhất (số video trên '+n+')')+(t?'. Cho thấy chủ đề: '+t.n:'')+(t&&p.theme&&p.theme.known.length&&!p.theme.known.includes(t)?', khác Từ khóa tổng, hãy xem lại hoặc bỏ hashtag sai.':'.');
+  $('tags').replaceChildren(...g.list.map(x=>el('button',{type:'button',title:'Bấm để bỏ hashtag này',onclick:()=>{g.list=g.list.filter(y=>y!==x);(p.tagsOff=p.tagsOff||[]).push(x.k);showTopic()}},x.s+(x.n?' ('+x.n+')':'')+' ×')))}
 $('mains').append(...THEMES.map(t=>el('option',{value:t.a[0]})));
 $('main').addEventListener('input',()=>{if(topic){const e=setTheme(topic.prof,$('main').value);showTopic();if(e)$('status').textContent=e}});
 $('query').addEventListener('input',()=>{if(topic&&topic.key!==sourceKey())resetTopic()});
-function addWord(){const t=$('term').value.trim();if(!t||!topic)return;if(addTerm(topic.prof,t)){$('term').value='';showTopic()}else $('status').textContent='"'+t+'" quá chung, hãy nhập từ cụ thể hơn.'}
+function addWord(){const t=$('term').value.trim();if(!t||!topic)return;if(/^#\S{2,}$/.test(t)){const g=topic.prof.tags,k=fold(norm(t)).replace(/ /g,'');if(k&&!g.list.some(x=>x.k===k))g.list.unshift({k,n:0,s:t});$('term').value='';showTopic();return}if(addTerm(topic.prof,t)){$('term').value='';showTopic()}else $('status').textContent='"'+t+'" quá chung, hãy nhập từ cụ thể hơn.'}
 $('addTerm').onclick=addWord;$('term').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}};
-const busy=on=>{for(const k of['main','run','demo','clear','import','runs','query','term','addTerm'])$(k).disabled=on;$('terms').inert=on};
+const busy=on=>{for(const k of['main','run','demo','clear','import','runs','query','term','addTerm'])$(k).disabled=on;$('terms').inert=on;$('tags').inert=on};
 $('run').onclick=async()=>{
   const say=t=>$('status').textContent=t,lines=sourceKey().split('\n').filter(Boolean),key=$('key').value.trim();
   if(!lines.length)return say('Hãy dán link kênh, link video hoặc gõ từ khóa.');
@@ -622,7 +663,7 @@ $('run').onclick=async()=>{
   stop.disabled=false;stop.onclick=()=>{ctl.stop=true};
   try{const r=await findSimilar(api,words,prof,c,Date.now(),say,ctl);
     note='Đã xem '+r.found+' video, kiểm '+r.checked+' kênh.\nTừ khóa đã quét: '+r.words.join(' | ')+(r.failed.length?'\nKhông đọc được: '+r.failed.join(', '):'')+(r.stopped?'\n'+r.stopped:'');
-    if(r.passed>rows.size&&rows.size<c.want)note+='\nCòn '+(r.passed-rows.size)+' kênh có video đột biến nhưng chưa đủ giống. Muốn thêm kênh, hạ "Độ giống tối thiểu".'}
+    const d=r.drop,why=[['sub hoặc tuổi kênh',d.sub],['ở châu Á',d.asia],['ít đột biến',d.spike],['khác chủ đề',d.topic]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);if(why.length)note+='\nKhông đạt vì '+why.join(' · ')}
   catch(e){note=viError(e)+(rows.size?'\nBảng chỉ gồm phần đã quét.':'')}
   const all=rows.size,keep=pickTop([...rows.values()],c.want);rows.clear();for(const r of keep)rows.set(r.id,r);render();
   say('Được '+rows.size+'/'+c.want+' kênh'+(all>rows.size?' (chọn '+rows.size+' kênh giống nhất trong '+all+' kênh đạt)':'')+'.\n'+note+'\nLần này dùng '+used.search+' lượt tìm và '+used.other+' đơn vị khác.');

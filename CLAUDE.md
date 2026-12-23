@@ -7,11 +7,14 @@ Trả lời bằng tiếng Việt, ngắn gọn. Người dùng không biết co
 - Miễn phí hoàn toàn: không dùng dịch vụ hay API trả phí, chỉ dùng khóa YouTube Data API.
 - Dán link bất kỳ + "Từ khóa tổng" (bắt buộc) thì phải tìm được kênh cùng chủ đề. Không cố định một chủ đề.
 - Không hiện danh sách kênh bị loại.
+- Mặc định: 365 ngày, kênh lớn không giới hạn sub trên, 45 lượt tìm; chống ăn may chỉ xét 90 ngày gần nhất, kênh lớn nới gấp đôi.
+- Hashtag là đầu mối để suy ra từ khóa và chủ đề liên quan.
 - Tiết kiệm token: gom việc vào ít bước, không đọc lại cả file khi không cần.
 
 ## Cấu trúc
 - `tim-kenh-youtube.html`: toàn bộ app. `<script id="logic">` là phần lõi, script sau là giao diện.
   - `THEMES`, `themeOf`, `themeHit`: hiểu Từ khóa tổng, nhận tiêu đề đúng chủ đề
+  - `splitTag`, `tagStats`, `relatedTags`: tách hashtag viết liền, đếm hashtag kênh mẫu, lấy hashtag liên quan giữa chừng để tìm tiếp
   - `similarity`: điểm 0-100 (65 chủ đề tổng, 30 đồ vật trùng, 5 nhóm YouTube)
   - `searchWords`: câu tìm; `runKeywords`: tìm và kiểm kênh; `analyze`: đọc kênh mẫu
 - `src/bo-cai-nhe`: bộ cài NSIS, mở HTML bằng Edge. `src/app-electron`: bản Electron, ít dùng.
