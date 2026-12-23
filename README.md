@@ -4,7 +4,7 @@ Dán link kênh hoặc link video bất kỳ, gõ Từ khóa tổng (ví dụ: c
 
 ## Tải về
 
-- **Windows 10/11:** mở [TimKenhYouTube-Nhe-26.exe](TimKenhYouTube-Nhe-26.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
+- **Windows 10/11:** mở [TimKenhYouTube-Nhe-27.exe](TimKenhYouTube-Nhe-27.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
 - **Mọi máy tính:** mở [tim-kenh-youtube.html](tim-kenh-youtube.html), bấm **Download raw file**, rồi mở file bằng Chrome hoặc Edge.
 
 Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo.
