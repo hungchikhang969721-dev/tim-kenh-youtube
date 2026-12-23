@@ -1,10 +1,10 @@
 # Tìm Kênh YouTube
 
-Dán link kênh hoặc link video bất kỳ: công cụ tự nhận ra chủ đề, rồi tìm các kênh tương tự có video dài đột biến. Miễn phí, chỉ cần khóa YouTube Data API của riêng bạn.
+Dán link kênh hoặc link video bất kỳ, gõ Từ khóa tổng (ví dụ: chế tạo), công cụ sẽ tìm các kênh cùng chủ đề có video dài đột biến. Miễn phí, chỉ cần khóa YouTube Data API của riêng bạn.
 
 ## Tải về
 
-- **Windows 10/11:** mở [TimKenhYouTube-Nhe-25.exe](TimKenhYouTube-Nhe-25.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
+- **Windows 10/11:** mở [TimKenhYouTube-Nhe-26.exe](TimKenhYouTube-Nhe-26.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
 - **Mọi máy tính:** mở [tim-kenh-youtube.html](tim-kenh-youtube.html), bấm **Download raw file**, rồi mở file bằng Chrome hoặc Edge.
 
 Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo.
