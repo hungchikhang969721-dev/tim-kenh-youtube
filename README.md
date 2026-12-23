@@ -4,7 +4,7 @@ Công cụ tìm kênh YouTube có video dài đột biến, dùng cho mọi ch�
 
 ## Tải về
 
-- **Windows 10/11:** mở [TimKenhYouTube-Nhe-23b.exe](TimKenhYouTube-Nhe-23b.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
+- **Windows 10/11:** mở [TimKenhYouTube-Nhe-24.exe](TimKenhYouTube-Nhe-24.exe), bấm **Download raw file**. App chạy bằng Microsoft Edge hoặc Chrome có sẵn trên máy.
 - **Mọi máy tính:** mở [tim-kenh-youtube.html](tim-kenh-youtube.html), bấm **Download raw file**, rồi mở file bằng Chrome hoặc Edge.
 
 Bộ cài chưa có chữ ký số nên Windows có thể cảnh báo.
