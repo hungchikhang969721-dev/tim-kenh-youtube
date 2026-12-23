@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tìm kênh YouTube đột biến · Bản 25</title>
+<title>Tìm kênh YouTube đột biến · Bản 26</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0f1c;--panel:#111a2e;--box:#0d1526;--line:#25324d;--txt:#e8eefc;--mut:#8f9dbb;--a:#14b8a6;--b:#0ea5e9;--warn:#f59e0b;--bad:#fb7185}
 *{box-sizing:border-box} body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt)}
@@ -29,7 +29,7 @@ label{display:block;margin:8px 0;color:var(--mut)}
 input[type=text],input[type=number],input[type=password],textarea{width:100%;margin-top:4px;background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit}
 input:focus,textarea:focus{outline:2px solid var(--a);border-color:transparent}
 textarea{resize:vertical} textarea#topic{min-height:96px}
-#topicBox{margin-top:12px;border:1px solid var(--a);border-radius:10px;padding:12px;background:var(--box)}.tname{font-size:16px;font-weight:700;color:#5eead4}#terms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#terms button{border-radius:20px;padding:4px 12px}.addrow{display:flex;gap:8px}.addrow input{margin:0!important}.more{margin-top:12px;color:var(--mut)}.new{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:0 7px;font-size:11px;margin-left:6px}select{background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:320px}
+.must b{color:var(--warn)}.must input{border-color:var(--a)}#topicBox{margin-top:12px;border:1px solid var(--a);border-radius:10px;padding:12px;background:var(--box)}.tname{font-size:16px;font-weight:700;color:#5eead4}#terms{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#terms button{border-radius:20px;padding:4px 12px}.addrow{display:flex;gap:8px}.addrow input{margin:0!important}.more{margin-top:12px;color:var(--mut)}.new{display:inline-block;background:var(--a);color:#fff;border-radius:8px;padding:0 7px;font-size:11px;margin-left:6px}select{background:var(--box);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;max-width:320px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;gap:8px;margin-top:4px} .seg label{margin:0;cursor:pointer} .seg input{position:absolute;opacity:0}
 .seg span{display:block;border:1px solid var(--line);border-radius:20px;padding:7px 20px;background:var(--box)}
@@ -83,7 +83,7 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <body>
 <div class="app">
 <nav class="side">
-<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 25</div></div></div>
+<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 26</div></div></div>
 <button type="button" class="nav on" data-v="find"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4"/></svg>Tìm kênh</button>
 <button type="button" class="nav" data-v="trend"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Xu hướng</button>
 <button type="button" class="nav" data-v="res"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Kết quả</button>
@@ -96,8 +96,9 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <section class="view on" id="v-find"><div class="grid">
 <div class="box wide"><h3><span class="num">1</span>Nguồn</h3>
 <textarea id="query" rows="2" placeholder="Dán link kênh hoặc link video của chủ đề bạn muốn (mỗi dòng một link). Cũng có thể gõ từ khóa."></textarea>
-<div id="topicBox" hidden><div class="tname" id="topicName"></div><div class="muted">Kiểm tra lại từ khóa trước khi tìm. Bấm × để bỏ từ sai, gõ thêm từ còn thiếu.</div>
-<div id="terms"></div><div class="addrow"><input id="term" type="text" placeholder="Thêm từ khóa chủ đề, rồi nhấn Enter"><button type="button" id="addTerm">Thêm</button></div></div>
+<label class="must">Từ khóa tổng của nguồn <b>(bắt buộc khi dán link)</b><input id="main" type="text" list="mains" placeholder="Nguồn này nói về gì? Ví dụ: chế tạo, nấu ăn, câu cá"></label><datalist id="mains"></datalist>
+<div id="topicBox" hidden><div class="tname" id="topicName"></div><div id="topicInfo"></div><div class="muted">Đồ vật, nội dung hay gặp ở kênh này. Bấm × để bỏ từ sai, gõ thêm từ còn thiếu.</div>
+<div id="terms"></div><div class="addrow"><input id="term" type="text" placeholder="Thêm từ, rồi nhấn Enter"><button type="button" id="addTerm">Thêm</button></div></div>
 <details class="more"><summary>Bỏ video có từ này trong tiêu đề (không bắt buộc)</summary><input id="ban" type="text" placeholder="Ví dụ: review, unboxing"></details></div>
 <div class="box wide"><h3><span class="num">2</span>Kết quả cần lấy</h3>
 <div class="row"><label>Số kênh muốn có<input id="want" type="number" value="10"></label><label>Số video đúng chủ đề tối thiểu (trong 10 video dài mới nhất)<input id="tMin" type="number" min="1" max="10" value="3"></label><label>Độ giống tối thiểu so với link đã dán (%)<input id="sim" type="number" min="0" max="100" value="50"></label><div><label>Khu vực</label><div class="seg"><label><input type="radio" name="reg" id="rNoAsia" checked><span>Trừ châu Á</span></label><label><input type="radio" name="reg" id="rALL"><span>Toàn cầu</span></label></div></div></div></div>
@@ -314,22 +315,82 @@ function addTerm(p,text){const f=feats(text),big=[...f].filter(([k])=>k.includes
 const keywordProfile=list=>({keywords:list.map(k=>words(k).map(stem)).filter(k=>k.length)});
 function onTopic(v,p,names){
   if(p.keywords){const has=new Set(words(v.title).map(stem));return p.keywords.some(k=>k.every(x=>has.has(x)||NOSPACE.test(x)&&norm(v.title).includes(x)))}
-  return relOf(videoFeats(v,names),p.terms)>=p.limit}
+  return themeHit(v,p.theme)===1}
 const newest=(list,n)=>[...list].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,n);
-/* Điểm 0-100: 50% tỷ lệ video đúng chủ đề, 30% bộ từ ngữ giống nhau, 20% lĩnh vực YouTube gắn */
-function similarity(ch,list,p,ban=[]){const last=newest(list,20),names=nameWords(ch,last),good=v=>onTopic(v,p,names)&&!ban.some(w=>hasWord(v.title,w));
-  const ten=newest(list,10),n10=ten.filter(good).length,cov=last.length?last.filter(good).length/last.length:0;
-  if(p.keywords)return{score:Math.round(cov*100),n:n10,of:ten.length};
-  const cos=cosine(p.terms,vector(last,names),p.idf),cat=catsOf(last);let same=0;for(const[k,w]of cat)same+=Math.min(w,p.cats.get(k)||0);
-  const top=share(ch.topics||[],p.topics),field=top===null?same:(top+same)/2;
-  return{score:Math.round(100*(.5*Math.min(1,cov/p.selfCov)+.3*Math.min(1,cos/(p.selfCos*.6))+.2*field)),n:n10,of:ten.length}}
+/* Điểm 0-100: 65 cho tỷ lệ video đúng từ khóa tổng, 30 cho đồ vật và nội dung trùng (phải trùng nhiều từ khác nhau), 5 cho nhóm YouTube */
+function similarity(ch,list,p,ban=[]){const last=newest(list,20),names=nameWords(ch,last),ok=v=>!ban.some(w=>hasWord(v.title,w)),good=v=>onTopic(v,p,names)&&ok(v);
+  const ten=newest(list,10),n10=ten.filter(good).length;
+  if(p.keywords)return{score:last.length?Math.round(last.filter(good).length/last.length*100):0,n:n10,of:ten.length};
+  const cov=themeShare(last.filter(ok),p.theme)*(last.filter(ok).length/(last.length||1)),vec=vector(last,names);
+  let kinds=0;for(const x of objects(p,40)){const o=vec.get(x.k);if(o&&o.w>=.4/last.length)kinds++}
+  const cos=cosine(p.terms,vec,p.idf),cat=catsOf(last);let same=0;for(const[k,w]of cat)same+=Math.min(w,p.cats.get(k)||0);
+  return{score:Math.round(65*Math.min(1,cov/Math.max(.5,Math.min(.8,p.share)))+30*Math.min(1,cos/.35)*Math.min(1,kinds/4)+5*same),n:n10,of:ten.length}}
+/* ===== Từ khóa tổng: người dùng cho biết chủ đề, tool hiểu ra cách nói tương đương ở tiếng Anh, Tây Ban Nha, Việt =====
+   a: tên gọi người dùng hay gõ · w: dấu hiệu trong tiêu đề · weak: dấu hiệu yếu, mất tác dụng nếu tiêu đề thuộc chủ đề khác · q: câu tìm và từ ghép với đồ vật */
+const THEMES=[
+{n:'Chế tạo / DIY',a:'chế tạo,sáng chế,tự chế,chế đồ,phát minh,làm đồ,cơ khí,diy,maker,making,build,building,invention,inventions,inventor,homemade,handmade,engineering,inventos,inventos caseros,fabricar',w:'diy,invention,inventions,inventor,invented,inventos,inventor casero,welding,from scrap,from scratch,from junk,i built,i build,we built,building a,building an,building the,building my,homemade machine,homemade tool,homemade tools,tự chế,chế tạo,sáng chế,chế máy,construí,construyendo,fabriqué,fabricando',weak:'homemade,handmade,built,build,building,rebuilding,rebuilt,how to make,how to build,i made,i make,we made,making a,making an,making the,turned into,turning,into a,into an,casero,casera,caseros,cómo hacer,hice un,hice una',q:{en:['homemade inventions','diy build','i built','homemade','diy'],es:['inventos caseros','construí','construí','casero','casero'],vi:['tự chế máy','chế tạo','tự chế','tự chế','chế tạo']}},
+{n:'Sửa chữa / phục chế',a:'sửa chữa,phục chế,phục hồi,repair,restoration,restore,fix,restauración,reparar',w:'restoration,restoring,restored,restore,repair,repairing,repaired,fixing,rebuild,rebuilding,rusty,restauración,restaurando,reparación,reparar,phục chế,sửa chữa,phục hồi',weak:'fix,fixed,broken,sửa',q:{en:['restoration','repair','restoring','restoration','repair'],es:['restauración','reparación','restaurando','restauración','reparar'],vi:['phục chế','sửa chữa','phục chế','sửa','phục chế']}},
+{n:'Nấu ăn / ẩm thực',a:'nấu ăn,ẩm thực,món ăn,món ngon,công thức,làm bánh,cooking,cook,recipe,recipes,food,baking,cocina,recetas,comida',w:'recipe,recipes,cooking,cook,cooked,chef,chicken,beef,pork,steak,burger,pizza,pasta,bread,cake,soup,sauce,rice,noodles,ribs,potato,potatoes,sandwich,cheese,dough,receta,recetas,cocina,cocinar,pollo,carne,tacos,arroz,pan,sopa,salsa,nấu,món,canh,thịt kho,bánh,phở,bún,料理,レシピ,カレー',weak:'eating,kitchen,crispy,food,comida,meal,dinner,kho',q:{en:['easy recipe','cooking','how to cook','recipe','cooking'],es:['recetas fáciles','cocina','receta de','receta','cocina'],vi:['cách nấu ăn ngon','món ngon','cách nấu','món','nấu'],ja:['料理 レシピ','料理','料理','レシピ','料理']}},
+{n:'Ăn uống / thử món',a:'ăn uống,mukbang,review đồ ăn,ẩm thực đường phố,street food,food review,comida callejera',w:'mukbang,street food,food review,eating,food tour,comida callejera,ăn thử,ẩm thực đường phố',weak:'food,restaurant,quán',q:{en:['street food','food review','eating','street food','mukbang'],es:['comida callejera','probando comida','comiendo','comida','mukbang'],vi:['ẩm thực đường phố','ăn thử','ăn thử','quán','mukbang']}},
+{n:'Chơi game',a:'game,chơi game,trò chơi,gaming,gameplay,videojuegos,juegos',w:'minecraft,roblox,gta,fortnite,gameplay,speedrun,speedrunner,playthrough,walkthrough,valorant,pokemon,zelda,elden ring,xbox,ps5,nintendo,liên quân,free fire,videojuegos,jugando',weak:'game,games,gaming,boss,mods,juego',q:{en:['gameplay','gaming','playing','gameplay','game'],es:['gameplay español','jugando','jugando','gameplay','juego'],vi:['chơi game','gameplay','chơi','game','chơi']}},
+{n:'Lái xe / chạy xe',a:'chạy xe,lái xe,đi xe,riding,ride,rideout,motovlog,bikelife,phượt',w:'riding,ride,rides,rideout,motovlog,bikelife,wheelie,pov,surron,ebike,talaria,dirt bike,chạy xe,lái thử,phượt,rodada',weak:'bike,trail,trails,moto,police,cops',q:{en:['bike ride','rideout','riding','riding','ride'],es:['rodada en moto','motovlog','rodando','moto','rodada'],vi:['chạy xe phượt','motovlog','chạy','chạy xe','phượt']}},
+{n:'Xe cộ / ô tô',a:'xe cộ,ô tô,xe hơi,xe máy,xe điện,cars,car,automotive,vehicle,vehicles,coches,autos,motos',w:'car,cars,truck,trucks,engine,supercar,ferrari,bmw,tesla,toyota,ev,evs,motorcycle,motorcycles,suv,ô tô,xe máy,xe hơi,xe điện,xe tay ga,coche,coches,camioneta,auto,moto',weak:'driving,drive,horsepower,vehicle,bike,xe',q:{en:['cars','car review','cars','car','vehicle'],es:['coches','autos','coches','coche','auto'],vi:['ô tô xe máy','đánh giá xe','xe','xe','xe máy']}},
+{n:'Đánh giá sản phẩm',a:'đánh giá,review,reviews,mở hộp,unboxing,so sánh,reseña',w:'review,reviews,unboxing,hands on,vs,versus,worth it,comparison,tested,testing,đánh giá,mở hộp,so sánh,reseña,análisis',weak:'best,test,buy',q:{en:['review','unboxing','review','review','tested'],es:['reseña','análisis','reseña','reseña','análisis'],vi:['đánh giá','mở hộp','đánh giá','đánh giá','mở hộp']}},
+{n:'Công nghệ',a:'công nghệ,điện thoại,máy tính,technology,tech,gadgets,tecnología',w:'iphone,android,smartphone,laptop,pc,gpu,cpu,ai,chatgpt,gadget,gadgets,apple,samsung,software,điện thoại,máy tính,công nghệ,tecnología,celular',weak:'tech,phone,app,setup',q:{en:['tech review','gadgets','tech','tech','gadget'],es:['tecnología','gadgets','tecnología','tecnología','celular'],vi:['công nghệ','điện thoại','công nghệ','công nghệ','điện thoại']}},
+{n:'Trang trí / nội thất',a:'trang trí,nội thất,decor,home decor,interior,decoración,cải tạo nhà',w:'decor,decorating,makeover,interior,room tour,ornament,ornaments,decoración,trang trí,nội thất',weak:'room,bedroom,living room,renovation',q:{en:['home decor','room makeover','makeover','decor','makeover'],es:['decoración hogar','decoración','decorando','decoración','decoración'],vi:['trang trí nhà','nội thất','trang trí','trang trí','nội thất']}},
+{n:'Thủ công',a:'thủ công,đồ thủ công,crafts,craft,crochet,origami,may vá,đan len,manualidades',w:'craft,crafts,crochet,knitting,sewing,origami,paper flower,cardboard,slime,manualidades,thủ công,may vá,đan len',weak:'handmade,paper',q:{en:['handmade crafts','craft ideas','handmade','craft','handmade'],es:['manualidades','manualidades fáciles','manualidades','manualidades','hecho a mano'],vi:['đồ thủ công','thủ công','làm','thủ công','handmade']}},
+{n:'Làm đẹp / thời trang',a:'làm đẹp,trang điểm,thời trang,makeup,beauty,fashion,skincare,maquillaje,moda',w:'makeup,skincare,hairstyle,nails,uñas,outfit,outfits,lipstick,maquillaje,peinado,trang điểm,làm đẹp,chăm sóc da',weak:'beauty,fashion,hair,style,moda',q:{en:['makeup tutorial','skincare','makeup','makeup','beauty'],es:['maquillaje','moda','maquillaje','maquillaje','belleza'],vi:['trang điểm','làm đẹp','làm đẹp','trang điểm','làm đẹp']}},
+{n:'Làm vườn / nông nghiệp',a:'làm vườn,trồng cây,nông nghiệp,nông trại,gardening,garden,farming,farm,jardinería,agricultura',w:'garden,gardening,farm,farming,harvest,tomatoes,seeds,greenhouse,tractor,compost,huerto,jardín,cultivo,trồng,làm vườn,nông trại,thu hoạch',weak:'plant,plants,grow,growing,soil',q:{en:['gardening','farming','growing','garden','farm'],es:['huerto','jardinería','cultivar','huerto','cultivo'],vi:['làm vườn','trồng cây','trồng','trồng','thu hoạch']}},
+{n:'Động vật',a:'động vật,thú cưng,chó mèo,animals,animal,pets,pet,wildlife,animales,mascotas',w:'dog,dogs,puppy,cat,cats,kitten,animal,animals,wildlife,lion,snake,bird,birds,horse,perro,perros,gato,animales,chó,mèo,động vật,thú cưng',weak:'rescue,wild,pet',q:{en:['animals','dogs','rescue','animal','dog'],es:['animales','perros','rescate','animal','perro'],vi:['động vật','thú cưng','nuôi','động vật','thú cưng']}},
+{n:'Câu cá / săn bắt',a:'câu cá,đánh cá,đi săn,fishing,hunting,pesca,caza',w:'fishing,fish,bass,catfish,angler,hunting,hunt,pesca,pescando,caza,câu cá,câu,săn',weak:'catch,caught,lake,river',q:{en:['fishing','hunting','fishing','fishing','catching'],es:['pesca','caza','pescando','pesca','pesca'],vi:['câu cá','săn bắt','câu','câu cá','câu']}},
+{n:'Sinh tồn / cắm trại',a:'sinh tồn,cắm trại,dã ngoại,survival,camping,bushcraft,outdoor,supervivencia,acampar',w:'camping,camp,bushcraft,survival,shelter,wilderness,campfire,supervivencia,acampar,campamento,sinh tồn,cắm trại',weak:'forest,overnight,cabin,surviving,rain',q:{en:['bushcraft camping','survival shelter','camping','camping','survival'],es:['acampar','supervivencia','acampando','campamento','supervivencia'],vi:['cắm trại sinh tồn','cắm trại','cắm trại','cắm trại','sinh tồn']}},
+{n:'Du lịch',a:'du lịch,khám phá,travel,traveling,tourism,viajes,viajar',w:'travel,traveling,trip,tour,visiting,hotel,flight,backpacking,viaje,viajando,du lịch,khám phá',weak:'city,island,country,exploring',q:{en:['travel vlog','travel guide','visiting','travel','trip'],es:['viajes','viajando','viaje a','viaje','viajando'],vi:['du lịch','khám phá','du lịch','du lịch','khám phá']}},
+{n:'Thể hình / sức khỏe',a:'thể hình,tập gym,sức khỏe,giảm cân,yoga,fitness,gym,workout,health,ejercicio,salud',w:'workout,gym,fitness,exercise,exercises,muscle,abs,yoga,cardio,weight loss,ejercicio,ejercicios,rutina,tập gym,giảm cân,bài tập,sức khỏe',weak:'health,healthy,training,diet,body',q:{en:['workout','fitness','workout','workout','exercise'],es:['ejercicios','rutina gym','ejercicios','ejercicios','rutina'],vi:['bài tập gym','giảm cân','bài tập','bài tập','sức khỏe']}},
+{n:'Thể thao',a:'thể thao,bóng đá,sports,sport,football,soccer,basketball,deportes,fútbol',w:'football,soccer,basketball,nba,nfl,goals,match,ufc,boxing,tennis,golf,messi,ronaldo,fútbol,partido,bóng đá,trận đấu',weak:'highlights,player,team,training',q:{en:['football','sports','football','football','match'],es:['fútbol','deportes','fútbol','fútbol','partido'],vi:['bóng đá','thể thao','bóng đá','bóng đá','trận đấu']}},
+{n:'Âm nhạc',a:'âm nhạc,ca nhạc,hát,đàn,music,song,guitar,piano,música',w:'music,song,songs,guitar,piano,cover,lyrics,remix,album,concert,drums,singing,música,canción,nhạc,hát,đàn',weak:'live,beat',q:{en:['music cover','guitar','playing','cover','song'],es:['música','canciones','tocando','música','cover'],vi:['nhạc cover','ca nhạc','đàn','nhạc','hát']}},
+{n:'Kiếm tiền / tài chính',a:'kiếm tiền,tài chính,đầu tư,kinh doanh,chứng khoán,finance,money,investing,business,dinero,finanzas,negocios',w:'money,investing,invest,stocks,crypto,bitcoin,passive income,side hustle,business,millionaire,income,dinero,invertir,negocio,kiếm tiền,đầu tư,kinh doanh,chứng khoán',weak:'rich,budget,market,economy',q:{en:['make money','investing','make money','investing','business'],es:['ganar dinero','inversiones','ganar dinero','dinero','negocio'],vi:['kiếm tiền online','đầu tư','kiếm tiền','kiếm tiền','đầu tư']}},
+{n:'Khoa học / kiến thức',a:'khoa học,kiến thức,thí nghiệm,vũ trụ,science,knowledge,experiment,physics,space,ciencia',w:'science,physics,experiment,experiments,chemistry,space,nasa,universe,planet,quantum,ciencia,experimento,experimentos,khoa học,thí nghiệm,vũ trụ',weak:'explained,theory,brain,earth',q:{en:['science experiment','science explained','science','science','experiment'],es:['experimentos','ciencia','ciencia','ciencia','experimento'],vi:['thí nghiệm khoa học','khoa học','khoa học','khoa học','thí nghiệm']}},
+{n:'Lịch sử / tài liệu',a:'lịch sử,phim tài liệu,chiến tranh,history,documentary,war,historia,documental',w:'history,historical,documentary,ancient,empire,war,ww2,medieval,roman,historia,documental,guerra,lịch sử,chiến tranh,tài liệu',weak:'king,battle,lost,story',q:{en:['history documentary','ancient history','history of','history','documentary'],es:['documental historia','historia','historia de','historia','documental'],vi:['lịch sử','phim tài liệu','lịch sử','lịch sử','tài liệu']}},
+{n:'Kinh dị / bí ẩn',a:'kinh dị,bí ẩn,ma,truyện ma,vụ án,horror,scary,mystery,true crime,terror,misterio',w:'horror,scary,ghost,haunted,paranormal,mystery,true crime,murder,creepy,terror,misterio,fantasma,kinh dị,truyện ma,bí ẩn,vụ án',weak:'dark,disturbing,case',q:{en:['scary stories','true crime','scary','horror','mystery'],es:['historias de terror','misterio','terror','terror','misterio'],vi:['truyện ma','bí ẩn','kinh dị','kinh dị','bí ẩn']}}
+];
+for(const t of THEMES){for(const k of['a','w','weak'])t[k]=t[k].split(',');t.strong=new Set(t.w)}
+/* Tìm chủ đề khớp với từ khóa tổng; nhiều chủ đề khớp thì lấy tên gọi dài nhất */
+function themeOf(text){const parts=text.split(/[,;]/).map(x=>x.trim()).filter(x=>norm(x)),found=[],own=[];
+  for(const p of parts){let best=null,len=0;const k=fold(norm(p));
+    for(const t of THEMES)for(const a of t.a){const f=fold(norm(a));if((k===f||f.length>3&&(' '+k+' ').includes(' '+f+' '))&&f.length+(k===f?99:0)>len){best=t;len=f.length+(k===f?99:0)}}
+    if(best){if(!found.includes(best))found.push(best)}else own.push(p)}
+  return parts.length?{text:text.trim(),known:found,own}:null}
+const hitsAny=(title,list)=>list.some(w=>hasWord(title,w));
+/* 1: tiêu đề đúng chủ đề tổng · 0,5: chỉ có ở cả thẻ tag lẫn mô tả · 0: không */
+function themeHit(v,th){
+  if(th.own.length){const has=new Set(words(v.title).map(stem));if(th.own.some(o=>hasWord(v.title,o)||words(o).map(stem).every(x=>has.has(x))))return 1}
+  for(const t of th.known){if(hitsAny(v.title,t.w)&&!(t.n==='Chế tạo / DIY'&&otherField(v.title,th,true)))return 1;
+    if(hitsAny(v.title,t.weak)&&!otherField(v.title,th,false))return 1}
+  const list=[...th.own,...th.known.flatMap(t=>t.w)],tags=(v.tags||[]).join(' , ')+' '+(v.hashtags||[]).join(' ');
+  return hitsAny(tags,list)&&hitsAny((v.desc||'').slice(0,300),list)&&!otherField(v.title,th,false)?.5:0}
+/* "Homemade pizza", "I built a castle in Minecraft" không phải chế tạo: các lĩnh vực này thắng dấu hiệu chế tạo */
+const FIELD_FIRST=new Set(['Nấu ăn / ẩm thực','Ăn uống / thử món','Chơi game','Trang trí / nội thất','Thủ công','Làm đẹp / thời trang','Kiếm tiền / tài chính']);
+const otherField=(title,th)=>THEMES.some(t=>FIELD_FIRST.has(t.n)&&!th.known.includes(t)&&hitsAny(title,t.w));
+const themeShare=(list,th)=>list.length?list.reduce((s,v)=>s+themeHit(v,th),0)/list.length:0;
+/* Gắn từ khóa tổng vào hồ sơ kênh mẫu; trả về câu nhắc nếu từ đó không dùng được */
+function setTheme(p,text){const th=themeOf(text);p.theme=null;if(!th)return'Hãy điền Từ khóa tổng của nguồn, ví dụ: chế tạo, nấu ăn, câu cá.';
+  p.theme=th;p.share=themeShare(p.items.map(i=>i.v),th);
+  if(!th.known.length&&!p.share){p.theme=null;return'Không thấy "'+text.trim()+'" trong tiêu đề của kênh này. Hãy gõ bằng ngôn ngữ của kênh, ví dụ: '+mainTerms(p,4).map(x=>x.t.s).join(', ')+'.'}
+  return''}
+/* Từ chỉ chủ đề (built, diy…) tách khỏi từ chỉ đồ vật (hoverboard, vise…) */
+function isThemeWord(k,p){if(!p.theme)return false;const l=[...p.theme.own,...p.theme.known.flatMap(t=>[...t.a,...Object.values(t.q).flat(),...(t.n==='Chế tạo / DIY'?[...t.w,...t.weak]:[])])];return l.some(w=>words(w).map(stem).join(' ')===k)||k.includes(' ')&&k.split(' ').every(x=>l.some(w=>stem(fold(norm(w)))===x))}
+const objects=(p,n)=>mainTerms(p,40).filter(x=>!isThemeWord(x.k,p)).slice(0,n);
 /* Từ khóa hiện cho người dùng: bỏ từ đơn đã nằm trong cụm từ mạnh hơn hoặc gần bằng */
 function mainTerms(p,limit=12){const out=[];for(const[k,t]of p.terms){if(out.some(o=>o.k.split(' ').includes(k)||k.split(' ').includes(o.k)&&o.t.w>t.w*2))continue;out.push({k,t});if(out.length>=limit)break}return out}
-/* Câu tìm: từ người dùng thêm, cụm từ mạnh nhất, rồi tiêu đề nhiều view nhất của kênh mẫu */
-function searchWords(p){const own=unique([...p.terms.values()].map(t=>t.own).filter(Boolean)),m=mainTerms(p,12),pairs=m.filter(x=>x.k.includes(' ')).map(x=>x.t.s),single=m.filter(x=>!x.k.includes(' ')).map(x=>x.t.s);
-  const joined=single.slice(0,4).flatMap((s,i,a)=>i%2?[]:[a[i+1]?s+' '+a[i+1]:s]);
-  const titles=[...p.items].filter(i=>relOf(videoFeats(i.v,i.names),p.terms)>=p.limit).sort((a,b)=>b.v.views-a.v.views).slice(0,2).map(i=>i.v.title.replace(/#\S+/g,' ').replace(/[^\p{L}\p{M}\p{N}' ]+/gu,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,9).join(' '));
-  return unique([...own.slice(0,3),...pairs.slice(0,3),...joined.slice(0,pairs.length>1?1:2),...titles].filter(Boolean)).slice(0,6)}
+/* Câu tìm: luôn gắn chủ đề tổng với đồ vật, ví dụ "i built hoverboard", để không lạc sang kênh chỉ nói về đồ vật đó */
+function searchWords(p,lang){const th=p.theme,own=unique([...p.terms.values()].map(t=>t.own).filter(Boolean)),obj=objects(p,8).filter(x=>!x.t.own).map(x=>x.t.s),out=[];
+  const q=th.known.map(t=>t.q[lang]||t.q.en)[0],pure=q?q.slice(0,2):th.own.slice(0,2),verbs=q?q.slice(2):[th.own[0]];
+  const join=(v,o)=>hasWord(o,v)?o:v+' '+o;
+  out.push(pure[0],...own.slice(0,2).map((o,i)=>join(verbs[i%verbs.length],o)),...obj.slice(0,3).map((o,i)=>join(verbs[i%verbs.length],o)));
+  if(pure[1])out.push(pure[1]);if(th.known.length&&th.own.length)out.splice(1,0,th.own[0]);
+  const top=[...p.items].filter(i=>themeHit(i.v,th)===1).sort((a,b)=>b.v.views-a.v.views)[0];
+  if(top)out.push(top.v.title.replace(/#\S+/g,' ').replace(/[^\p{L}\p{M}\p{N}' ]+/gu,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,9).join(' '));
+  return unique(out.filter(Boolean)).slice(0,6)}
 const pickTop=(rows,n)=>[...rows].sort((a,b)=>(b.score||0)-(a.score||0)||(b.freq||0)-(a.freq||0)||(b.subs||0)-(a.subs||0)).slice(0,n);
 /* Tìm kênh từ một link: kênh, video, hoặc link tên riêng /c/ten */
 async function openSource(api,p){
@@ -523,13 +584,16 @@ function readFields(){const c={};for(const k in FIELDS){const t=$(k).value.trim(
 let topic=null;
 const sourceKey=()=>$('query').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
 function resetTopic(){topic=null;$('topicBox').hidden=true;$('run').textContent='▶ Tìm kênh'}
-function showTopic(){const p=topic.prof;$('topicBox').hidden=false;$('run').textContent='▶ Đúng chủ đề, tìm kênh';
-  $('topicName').textContent='Chủ đề của '+topic.names.join(', ')+(topic.fields.length?': '+topic.fields.join(', '):'');
-  $('terms').replaceChildren(...mainTerms(p,14).map(({k,t})=>el('button',{type:'button',title:'Bấm để bỏ từ này',onclick:()=>{dropTerm(p,k);showTopic()}},(t.own||t.s)+' ×')))}
+function showTopic(){const p=topic.prof,n=p.items.length;$('topicBox').hidden=false;$('run').textContent='▶ Đúng chủ đề, tìm kênh';
+  $('topicName').textContent=topic.names.join(', ')+' · Chủ đề: '+(p.theme?[...p.theme.known.map(t=>t.n),...p.theme.own].join(' + '):'chưa rõ');
+  $('topicInfo').textContent=p.theme?'Khoảng '+Math.round(p.share*n)+'/'+n+' video của kênh mẫu có dấu hiệu chủ đề này trong tiêu đề.'+(p.share<.2?' Hơi ít, hãy xem lại Từ khóa tổng.':''):'';
+  $('terms').replaceChildren(...objects(p,14).map(({k,t})=>el('button',{type:'button',title:'Bấm để bỏ từ này',onclick:()=>{dropTerm(p,k);showTopic()}},(t.own||t.s)+' ×')))}
+$('mains').append(...THEMES.map(t=>el('option',{value:t.a[0]})));
+$('main').addEventListener('input',()=>{if(topic){const e=setTheme(topic.prof,$('main').value);showTopic();if(e)$('status').textContent=e}});
 $('query').addEventListener('input',()=>{if(topic&&topic.key!==sourceKey())resetTopic()});
 function addWord(){const t=$('term').value.trim();if(!t||!topic)return;if(addTerm(topic.prof,t)){$('term').value='';showTopic()}else $('status').textContent='"'+t+'" quá chung, hãy nhập từ cụ thể hơn.'}
 $('addTerm').onclick=addWord;$('term').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addWord()}};
-const busy=on=>{for(const k of['run','demo','clear','import','runs','query','term','addTerm'])$(k).disabled=on;$('terms').inert=on};
+const busy=on=>{for(const k of['main','run','demo','clear','import','runs','query','term','addTerm'])$(k).disabled=on;$('terms').inert=on};
 $('run').onclick=async()=>{
   const say=t=>$('status').textContent=t,lines=sourceKey().split('\n').filter(Boolean),key=$('key').value.trim();
   if(!lines.length)return say('Hãy dán link kênh, link video hoặc gõ từ khóa.');
@@ -539,15 +603,16 @@ $('run').onclick=async()=>{
   const{c,error}=readFields();if(error)return say(error);
   if(!key){view('set');return say('Cần dán khóa API.')}
   const used={search:0,other:0},api=makeClient(key,u=>fetch(u),used);
+  if(isLink&&!norm($('main').value)){view('find');$('main').focus();return say('Hãy điền Từ khóa tổng của nguồn, ví dụ: chế tạo, nấu ăn, câu cá.')}
   /* Bước 1: đọc link, hiện chủ đề để xem lại */
   if(isLink&&(!topic||topic.key!==lines.join('\n'))){busy(true);
-    try{topic={key:lines.join('\n'),...await analyze(api,src,say)};showTopic();view('find');
-      say(topic.prof.terms.size?'Đã đọc xong chủ đề. Xem lại các từ khóa ở mục Nguồn, rồi bấm "Đúng chủ đề, tìm kênh".':'Các video của kênh này không có từ chung nên chưa rõ chủ đề. Hãy thêm vài từ khóa ở mục Nguồn.')}
+    try{topic={key:lines.join('\n'),...await analyze(api,src,say)};const warn=setTheme(topic.prof,$('main').value);showTopic();view('find');
+      say(warn||(topic.prof.share<.2?'Rất ít video của kênh này khớp với Từ khóa tổng. Hãy kiểm tra lại từ khóa trước khi tìm.':'')||'Đã đọc xong. Xem lại chủ đề ở mục Nguồn, rồi bấm "Đúng chủ đề, tìm kênh".')}
     catch(e){resetTopic();say(viError(e))}
     busy(false);return}
-  if(isLink&&!topic.prof.terms.size)return say('Hãy thêm ít nhất một từ khóa chủ đề ở mục Nguồn.');
+  if(isLink){const warn=setTheme(topic.prof,$('main').value);if(warn)return say(warn)}
   /* Bước 2: tìm */
-  const words=isLink?searchWords(topic.prof):lines,prof=isLink?topic.prof:keywordProfile(lines);
+  const words=isLink?searchWords(topic.prof,topic.lang):lines,prof=isLink?topic.prof:keywordProfile(lines);
   Object.assign(c,{expand:!isLink,region:'',ban:$('ban').value.split(',').map(x=>x.trim()).filter(Boolean),noAsia:$('rNoAsia').checked,lang:isLink?topic.lang:'',home:isLink?topic.country:'',skip:isLink?topic.ids:[]});
   c.markets=c.noAsia?pickMarkets(['rEU','rAM']):[];
   rows.clear();fresh.clear();render();busy(true);
@@ -594,7 +659,7 @@ $('demo').onclick=()=>{
 function trendCard({v,ch}){const nf=x=>Number(x).toLocaleString('vi-VN');
   const link=el('a',{href:'https://youtu.be/'+v.id,target:'_blank',rel:'noopener'},el('img',{src:v.thumb,alt:v.title,loading:'lazy'}));
   const b=el('button',{type:'button'},'Tìm kênh tương tự');
-  b.onclick=()=>{$('query').value='https://youtube.com/channel/'+v.channelId;resetTopic();view('find');$('run').click()};
+  b.onclick=()=>{$('query').value='https://youtube.com/channel/'+v.channelId;$('main').value='';resetTopic();view('find');$('run').click()};
   return el('div',{className:'card'},link,el('div',{className:'in'},
     el('a',{href:'https://youtu.be/'+v.id,target:'_blank',rel:'noopener'},v.title),
     el('div',{className:'vw'},nf(v.views)+' view'),
