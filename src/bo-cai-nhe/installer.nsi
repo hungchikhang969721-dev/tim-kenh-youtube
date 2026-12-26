@@ -4,7 +4,7 @@ Unicode true
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TimKenhYouTubeNhe"
 !define DIR "$LOCALAPPDATA\Programs\TimKenhYouTubeNhe"
 Name "Tìm Kênh YouTube"
-OutFile "../../TimKenhYouTube-Nhe-28.exe"
+OutFile "../../TimKenhYouTube-Nhe-29.exe"
 InstallDir "${DIR}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -47,7 +47,7 @@ Section
   CreateShortCut "$DESKTOP\Tìm Kênh YouTube.lnk" "$EDGE" "$1" "$INSTDIR\icon.ico"
   CreateShortCut "$SMPROGRAMS\Tìm Kênh YouTube.lnk" "$EDGE" "$1" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${UKEY}" DisplayName "Tìm Kênh YouTube (bản nhẹ)"
-  WriteRegStr HKCU "${UKEY}" DisplayVersion "28.0.0"
+  WriteRegStr HKCU "${UKEY}" DisplayVersion "29.0.0"
   WriteRegStr HKCU "${UKEY}" DisplayIcon "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${UKEY}" UninstallString '"$INSTDIR\Uninstall.exe"'
 SectionEnd
