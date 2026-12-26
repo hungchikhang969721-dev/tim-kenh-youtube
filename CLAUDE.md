@@ -12,6 +12,7 @@ Trả lời bằng tiếng Việt, ngắn gọn. Người dùng không biết co
 - Mặc định rút từ 10 kênh thật (`tests/kenh-that.js`): 365 ngày, video 8-75 phút, nổ từ 100.000 view, ít nhất 2 video nổ và 10% số video, lần gần nhất trong 180 ngày. 🌱 chớm nổi: từ 20.000 view và 5 lần view thường.
 - 3 nhóm theo view thường (trung vị): cao từ 1 triệu, vừa từ 100.000, thấp; mỗi nhóm 5 kênh, thiếu thì để thiếu. Thêm tối đa 5 kênh "cần xem lại" khi chưa chắc chủ đề.
 - ⭐ = video nổ và từ 1,5 lần view thường. Câu tìm ưu tiên chủ đề của video nổ (`breakouts`, `searchWords`), không theo số lần lặp.
+- Tìm kênh đi từ một chủ đề cụ thể (link), Xu hướng quét từ chủ đề tổng quan; **cả hai phải dùng chung tiêu chí và cùng một bảng kết quả** (`readFields`, `judge`, `toRow`, `pickGroups`). Sửa tiêu chí thì sửa ở phần chung.
 - Hashtag là đầu mối để suy ra từ khóa và chủ đề liên quan.
 - Tiết kiệm token: gom việc vào ít bước, không đọc lại cả file khi không cần.
 
