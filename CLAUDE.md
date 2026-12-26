@@ -8,6 +8,7 @@ Trả lời bằng tiếng Việt, ngắn gọn. Người dùng không biết co
 - Dán link bất kỳ + "Từ khóa tổng" (bắt buộc) thì phải tìm được kênh cùng chủ đề. Không cố định một chủ đề.
 - Không hiện danh sách kênh bị loại.
 - Mặc định: 365 ngày, kênh lớn không giới hạn sub trên, 45 lượt tìm; chống ăn may chỉ xét 90 ngày gần nhất, kênh lớn nới gấp đôi.
+- Kết quả chia 3 nhóm, mặc định 5 kênh lớn + 5 vừa + 5 nhỏ = 15; thiếu nhóm nào thì để thiếu, không lấy nhóm khác bù.
 - Hashtag là đầu mối để suy ra từ khóa và chủ đề liên quan.
 - Tiết kiệm token: gom việc vào ít bước, không đọc lại cả file khi không cần.
 

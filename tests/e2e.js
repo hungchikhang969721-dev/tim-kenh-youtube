@@ -45,4 +45,8 @@ const u=await (await open()).evaluate(()=>{const th=themeOf('chế tạo'),V=(o)
 const c={...readFields().c},vs=(n,g,f)=>Array.from({length:n},(_,i)=>({title:'I Built '+i,sec:900,views:f(i),published:new Date(now-(10+i*g)*864e5).toISOString(),tags:[],hashtags:[]})),J=(subs,v)=>judge({id:'x',title:'B',topics:[],subs},v,c,now).pass;
 return{tach:['#diyprojects','#homemadetools','#DIYBuild','#inventoscaseros','#surron'].map(splitTag).join(' | '),h:themeHit(V({hashtags:['#diyprojects']}),th),thua:J(15e5,vs(6,60,()=>2e6)),sub20tr:J(2e7,vs(9,10,()=>2e6)),day:J(2e6,vs(20,4,i=>i%19?15e4:9e5)),day25:J(2e6,vs(40,2,i=>i%39?15e4:9e5)),ngay:c.days}});
 ok('hashtag viet lien',u.h===.7,u.tach);ok('kenh lon: thua video, 20 trieu sub, dang day',u.thua&&u.sub20tr&&u.day);ok('van chan an may',!u.day25);ok('mac dinh 365',u.ngay===365);
+{const q=await open();const g=await q.evaluate(()=>{const R=(id,group,score)=>({id,name:id,group,score,status:'Đạt',subs:1,recent:1,count:1,max:1,min:1,hits:[{id:'a',views:1,title:'t'}],tags:[],hashtags:[],avatar:'',country:'US'});
+const l=[...Array(9)].map((_,i)=>R('L'+i,'Lớn',60+i)).concat([...Array(7)].map((_,i)=>R('V'+i,'Vừa',90-i)),[...Array(2)].map((_,i)=>R('N'+i,'Nhỏ',70)));
+const k=pickGroups(l,{'Lớn':5,'Vừa':5,'Nhỏ':5});rows.clear();for(const r of k)rows.set(r.id,r);render();return{ids:k.map(r=>r.id).join(),sec:[...document.querySelectorAll('tr.section')].map(x=>x.textContent).join(' | '),csv:ordered().length,def:[nL.value,nM.value,nS.value].join()}});
+ok('chia nhom 5/5/5',g.ids==='L8,L7,L6,L5,L4,V0,V1,V2,V3,V4,N0,N1'&&g.csv===12&&g.def==='5,5,5',g.sec)}
 console.log('\nSo loi:',bad);await b.close();process.exit(bad?1:0)})().catch(e=>{console.log(e);process.exit(1)});

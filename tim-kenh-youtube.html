@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tìm kênh YouTube đột biến · Bản 27</title>
+<title>Tìm kênh YouTube đột biến · Bản 28</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0f1c;--panel:#111a2e;--box:#0d1526;--line:#25324d;--txt:#e8eefc;--mut:#8f9dbb;--a:#14b8a6;--b:#0ea5e9;--warn:#f59e0b;--bad:#fb7185}
 *{box-sizing:border-box} body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt)}
@@ -83,7 +83,7 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <body>
 <div class="app">
 <nav class="side">
-<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 27</div></div></div>
+<div class="brand"><div class="logo">▶</div><div>TÌM KÊNH<div class="muted">Video đột biến · Bản 28</div></div></div>
 <button type="button" class="nav on" data-v="find"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4"/></svg>Tìm kênh</button>
 <button type="button" class="nav" data-v="trend"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Xu hướng</button>
 <button type="button" class="nav" data-v="res"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Kết quả</button>
@@ -101,7 +101,7 @@ td.thumbs div{width:340px} td.thumbs img{object-fit:cover;margin-right:4px;borde
 <div id="terms"></div><div class="muted" id="tagInfo"></div><div id="tags" class="chipset"></div><div class="addrow"><input id="term" type="text" placeholder="Thêm từ hoặc #hashtag, rồi nhấn Enter"><button type="button" id="addTerm">Thêm</button></div></div>
 <details class="more"><summary>Bỏ video có từ này trong tiêu đề (không bắt buộc)</summary><input id="ban" type="text" placeholder="Ví dụ: review, unboxing"></details></div>
 <div class="box wide"><h3><span class="num">2</span>Kết quả cần lấy</h3>
-<div class="row"><label>Số kênh muốn có<input id="want" type="number" value="10"></label><label>Số video đúng chủ đề tối thiểu (trong 10 video dài mới nhất)<input id="tMin" type="number" min="1" max="10" value="3"></label><label>Độ giống tối thiểu so với link đã dán (%)<input id="sim" type="number" min="0" max="100" value="50"></label><div><label>Khu vực</label><div class="seg"><label><input type="radio" name="reg" id="rNoAsia" checked><span>Trừ châu Á</span></label><label><input type="radio" name="reg" id="rALL"><span>Toàn cầu</span></label></div></div></div></div>
+<div class="row"><label>Số kênh lớn<input id="nL" type="number" min="0" value="5"></label><label>Số kênh vừa<input id="nM" type="number" min="0" value="5"></label><label>Số kênh nhỏ<input id="nS" type="number" min="0" value="5"></label></div><div class="row" style="margin-top:12px"><label>Số video đúng chủ đề tối thiểu (trong 10 video dài mới nhất)<input id="tMin" type="number" min="1" max="10" value="3"></label><label>Độ giống tối thiểu so với link đã dán (%)<input id="sim" type="number" min="0" max="100" value="50"></label><div><label>Khu vực</label><div class="seg"><label><input type="radio" name="reg" id="rNoAsia" checked><span>Trừ châu Á</span></label><label><input type="radio" name="reg" id="rALL"><span>Toàn cầu</span></label></div></div></div></div>
 <div class="box wide"><h3><span class="num">3</span>Video được tính</h3>
 <div class="row five"><label>Dài từ (phút)<input id="durMin" type="number" value="5"></label><label>Đến (phút)<input id="durMax" type="number" value="45"></label><label>Đăng trong (ngày)<input id="days" type="number" value="365"></label><label>Tuổi kênh từ (ngày)<input id="ageMin" type="number" value="0"></label><label>Đến (0 = bỏ qua)<input id="ageMax" type="number" value="0"></label></div></div>
 <div class="box wide"><h3><span class="num">4</span>Nhóm kênh và mức đột biến</h3>
@@ -422,6 +422,8 @@ function searchWords(p,lang){const th=p.theme,own=unique([...p.terms.values()].m
   const top=[...p.items].filter(i=>themeHit(i.v,th)===1).sort((a,b)=>b.v.views-a.v.views)[0];
   if(top)out.push(top.v.title.replace(/#\S+/g,' ').replace(/[^\p{L}\p{M}\p{N}' ]+/gu,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,9).join(' '));
   return unique(out.filter(Boolean)).slice(0,8)}
+/* Lấy riêng từng nhóm, thiếu nhóm nào để trống nhóm đó chứ không lấy nhóm khác bù */
+const pickGroups=(rows,quota)=>Object.entries(quota).flatMap(([g,n])=>pickTop(rows.filter(r=>r.group===g),n));
 const pickTop=(rows,n)=>[...rows].sort((a,b)=>(b.score||0)-(a.score||0)||(b.freq||0)-(a.freq||0)||(b.subs||0)-(a.subs||0)).slice(0,n);
 /* Tìm kênh từ một link: kênh, video, hoặc link tên riêng /c/ten */
 async function openSource(api,p){
@@ -575,7 +577,7 @@ const link=(href,text)=>el('a',{href,target:'_blank',rel:'noopener'},text);
 let last=[];
 const rows=new Map();let sortKey='score',desc=true;const fresh=new Set();
 const COLS=[[null,'STT'],['name','Kênh'],['score','Độ giống'],[null,'8 video dài mới nhất'],['subs','Sub'],['count','Video đột biến'],[null,'Từ khóa video đột biến'],['max','View cao nhất'],['min','View thấp nhất'],[null,'Hashtag của kênh']];
-const SECTIONS=[['Kênh đạt tiêu chí',r=>r.status==='Đạt']];
+const SECTIONS=[['Kênh lớn',r=>r.group==='Lớn'],['Kênh vừa',r=>r.group==='Vừa'],['Kênh nhỏ',r=>r.group==='Nhỏ'],['Khác',r=>!['Lớn','Vừa','Nhỏ'].includes(r.group)]];
 const chips=a=>a.map(t=>el('span',{className:'tag'},t));
 const sub=(...x)=>el('div',{className:'muted'},...x);
 /* Thứ tự hiển thị và xuất CSV: theo nhóm Đạt trước, trong nhóm theo cột đang chọn (mặc định sub cao đến thấp) */
@@ -614,10 +616,10 @@ function viError(e){const t=(e.reason||'')+' '+(e.message||'');
   if(e instanceof TypeError&&/fetch|network|load failed/i.test(e.message))return'Không kết nối được tới YouTube. Kiểm tra mạng, VPN hoặc tiện ích chặn quảng cáo rồi thử lại.';
   return'Lỗi: '+e.message}
 /* Đọc các ô số; trả về câu nhắc nếu có ô trống hoặc sai */
-const FIELDS={want:'Số kênh muốn có',tMin:'Số video đúng chủ đề tối thiểu',sim:'Độ giống tối thiểu',durMin:'Dài từ',durMax:'Dài đến',days:'Đăng trong',ageMin:'Tuổi kênh từ',ageMax:'Tuổi kênh đến',sSubMin:'Kênh nhỏ, sub từ',sSubMax:'Kênh nhỏ, sub đến',sSpike:'Kênh nhỏ, view đột biến',mView:'Kênh vừa, view đột biến',lSubMin:'Kênh lớn, sub từ',lSubMax:'Kênh lớn, sub đến',lView:'Kênh lớn, view đột biến',gap:'Chống ăn may',budget:'Mức trần số lượt tìm'};
+const FIELDS={nL:'Số kênh lớn',nM:'Số kênh vừa',nS:'Số kênh nhỏ',tMin:'Số video đúng chủ đề tối thiểu',sim:'Độ giống tối thiểu',durMin:'Dài từ',durMax:'Dài đến',days:'Đăng trong',ageMin:'Tuổi kênh từ',ageMax:'Tuổi kênh đến',sSubMin:'Kênh nhỏ, sub từ',sSubMax:'Kênh nhỏ, sub đến',sSpike:'Kênh nhỏ, view đột biến',mView:'Kênh vừa, view đột biến',lSubMin:'Kênh lớn, sub từ',lSubMax:'Kênh lớn, sub đến',lView:'Kênh lớn, view đột biến',gap:'Chống ăn may',budget:'Mức trần số lượt tìm'};
 function readFields(){const c={};for(const k in FIELDS){const t=$(k).value.trim(),n=Number(t);if(!t||!(n>=0))return{error:'Ô "'+FIELDS[k]+'" đang trống hoặc sai. Hãy điền số từ 0 trở lên.'};c[k]=n}
   for(const[a,b]of[['durMin','durMax'],['sSubMin','sSubMax'],['sSubMax','lSubMin'],['lSubMin','lSubMax']])if(c[a]>c[b]&&!(b==='lSubMax'&&!c[b]))return{error:'"'+FIELDS[a]+'" phải nhỏ hơn hoặc bằng "'+FIELDS[b]+'".'};
-  if(!c.days||!c.budget||!c.want)return{error:'Số kênh, số ngày và số lượt tìm phải lớn hơn 0.'};if(c.tMin>10)return{error:'Số video đúng chủ đề tối đa là 10.'};return{c}}
+  if(!c.days||!c.budget||!(c.nL+c.nM+c.nS))return{error:'Số kênh, số ngày và số lượt tìm phải lớn hơn 0.'};if(c.tMin>10)return{error:'Số video đúng chủ đề tối đa là 10.'};return{c}}
 /* Chủ đề đã nhận ra từ link, chờ người dùng xem lại */
 let topic=null;
 const sourceKey=()=>$('query').value.split('\n').map(x=>x.trim()).filter(Boolean).join('\n');
@@ -665,8 +667,9 @@ $('run').onclick=async()=>{
     note='Đã xem '+r.found+' video, kiểm '+r.checked+' kênh.\nTừ khóa đã quét: '+r.words.join(' | ')+(r.failed.length?'\nKhông đọc được: '+r.failed.join(', '):'')+(r.stopped?'\n'+r.stopped:'');
     const d=r.drop,why=[['sub hoặc tuổi kênh',d.sub],['ở châu Á',d.asia],['ít đột biến',d.spike],['khác chủ đề',d.topic]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);if(why.length)note+='\nKhông đạt vì '+why.join(' · ')}
   catch(e){note=viError(e)+(rows.size?'\nBảng chỉ gồm phần đã quét.':'')}
-  const all=rows.size,keep=pickTop([...rows.values()],c.want);rows.clear();for(const r of keep)rows.set(r.id,r);render();
-  say('Được '+rows.size+'/'+c.want+' kênh'+(all>rows.size?' (chọn '+rows.size+' kênh giống nhất trong '+all+' kênh đạt)':'')+'.\n'+note+'\nLần này dùng '+used.search+' lượt tìm và '+used.other+' đơn vị khác.');
+  const quota={'Lớn':c.nL,'Vừa':c.nM,'Nhỏ':c.nS},every=[...rows.values()],all=every.length,keep=pickGroups(every,quota);rows.clear();for(const r of keep)rows.set(r.id,r);render();
+  const got=Object.entries(quota).map(([g,n])=>g.toLowerCase()+' '+keep.filter(r=>r.group===g).length+'/'+n).join(' · ');
+  say('Được '+rows.size+'/'+(c.nL+c.nM+c.nS)+' kênh: '+got+(all>rows.size?' (chọn kênh giống nhất trong '+all+' kênh đạt)':'')+'.\n'+note+'\nLần này dùng '+used.search+' lượt tìm và '+used.other+' đơn vị khác.');
   if(rows.size){saveRun(isLink?topic.names.join(', '):lines.join(', '));view('res')}
   busy(false);stop.disabled=true;stop.textContent='Dừng';bar.hidden=true};
 /* Lưu 5 lần tìm gần nhất trên máy này, tự xóa sau 30 ngày */
