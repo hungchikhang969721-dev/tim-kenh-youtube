@@ -143,4 +143,42 @@ KenyiNakamura:{subs:4080000,key:'độ xe',lang:'es',v:P(`
 440~48~7500~Le regalo la moto de sus sueños a mi amigo (Modificando Harley Davidson en 7 días)
 460~50~8200~Renovando mi primer auto (BMW E36) | Kenyi Nakamura
 480~18.2~2000~Modificando Subaru Impreza WRX de Rally
-500~28~8600~Restaurando un BMW ABANDONADO`)}};
+500~28~8600~Restaurando un BMW ABANDONADO`)},
+ProfessorMomento:{subs:27900,key:'lịch sử',lang:'en',v:P(`
+7~39.3~1100~Why Did the Vikings Flee America?
+13~26.7~84~Malleus Maleficarum: The Book That Sent 60,000 People to the Stake
+14~33.5~3100~No King Was More Inbred – And His Body Paid the Price
+21~28.4~419~Horrifying Discoveries in the Devil's Bible
+28~30.6~2900~Archaeologists Found 41 Vikings – and Knew at Once: Something Is Wrong Here
+32~14.1~1000~Freiherr, Graf or Fürst? The Hierarchy of German Nobility
+35~22.8~667~The Walled-Up Crypt: What the Templars Really Hid
+38~18.4~53~Why Rome suddenly abandoned this city
+41~15.8~20~Plague Doctor on Duty: What Nobody Ever Told You
+44~25.4~18~1453: The Last Battle of the Roman Empire | The Sultans 2
+47~17.1~40~The Worst Job of the Middle Ages
+50~18.3~65~The Lost King Who Exposed 500 Years of Lies
+53~21~52~The Ottomans: How a Shepherd Founded a World Empire | The Sultans 1
+60~21.4~115~Seltsame Regeln aus dem Mittelalter, die ihr heute noch befolgt
+64~19.9~62~Warum hat sich im Mittelalter keiner gewaschen?`)},
+ManuscritoOculto:{subs:3700,key:'kinh thánh',lang:'es',v:P(`
+1~24.9~1.9~Cuando Mueres, Alguien Viene a Buscarte. Tu Biblia Dice Quién
+4~25.7~0.872~¿De Dónde Salieron los Demonios? El Libro de Enoc Dice Por Qué Siguen Aquí
+7~25.6~29~Jesús Bajó a los Infiernos, y el Libro de Enoc Revela a Quién Fue a Ver
+9~25.7~0.908~Dos Hombres de Tu Biblia Nunca Murieron, y Uno Se Convirtió en Ángel
+11~24.8~28~Caín No Era Hijo de Adán, y un Texto Antiguo Revela Quién Era Su Padre
+13~26.9~4.4~Las Sirenas Estaban en la Biblia, Hasta Que Alguien Las Quitó
+14~24.7~31~El Libro de Enoc Revela Dónde Encerró Dios a los Ángeles Caídos, y Siguen Ahí
+16~23.8~3.2~Dios Separó a Dos Monstruos, y el Libro de Enoc Revela Dónde Escondió al Segundo
+18~21.6~110~Un Libro Perdido Revela Por Qué Satanás Odia a los Humanos
+20~23.7~2.3~Tu Biblia Describe Criaturas Que Saldrán del Abismo, y Nombra a Su Rey
+22~24.1~2.9~Los Querubines No Son Bebés con Alas, y Tu Biblia Dice Que Uno de Ellos Cayó
+24~22.2~2~¿El Ángel Que Mató a 185.000 Soldados Fue el Mismo Que Visitó a María?
+28~23~3.1~El Diluvio No Mató a Todos los Gigantes, y Tu Biblia Nombra al Último
+30~26.3~1.2~Dios Prohíbe Hablar con los Muertos, Pero Tu Biblia Cuenta Quién Lo Hizo
+32~29.8~339~Tu Biblia Describe a Leviatán, y el Libro de Enoc Revela Dónde Lo Escondió Dios
+34~26.5~197~El Libro de Enoc Nombra al Ángel Que Engañó a Eva, y Su Nombre No Está en el Génesis
+36~27.4~1.4~Los Gigantes Soñaron Su Propio Final, y Uno de Ellos Se Llamaba Gilgamesh
+38~27.9~5.1~Tu Biblia Dice Que Hay Siete Ángeles Ante Dios, y el Libro de Enoc Dice Sus Nombres
+40~26.7~4.7~Tu Biblia Nombra a Lilith Una Sola Vez, y los Rollos del Mar Muerto Revelan Qué Era
+42~27.3~1.3~El Libro de Enoc divide toda la historia en diez semanas, y describe la última
+44~22~31~El Libro de Enoc Culpa a un Solo Ángel de Todo el Pecado, y Su Nombre Está en Tu Biblia`)}};

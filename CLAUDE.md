@@ -7,10 +7,11 @@ Trả lời bằng tiếng Việt, ngắn gọn. Người dùng không biết co
 - Miễn phí hoàn toàn: không dùng dịch vụ hay API trả phí, chỉ dùng khóa YouTube Data API.
 - Dán link bất kỳ + "Từ khóa tổng" (bắt buộc) thì phải tìm được kênh cùng chủ đề. Không cố định một chủ đề.
 - Không hiện danh sách kênh bị loại.
-- Mặc định: 365 ngày, kênh lớn không giới hạn sub trên, 45 lượt tìm; chống ăn may chỉ xét 90 ngày gần nhất, kênh lớn nới gấp đôi.
-- Kết quả chia 3 nhóm, mặc định 5 kênh lớn + 5 vừa + 5 nhỏ = 15; thiếu nhóm nào thì để thiếu, không lấy nhóm khác bù.
-- Mặc định rút từ 8 kênh mẫu thật (`tests/kenh-that.js`): đột biến lớn 500.000 / vừa 300.000 / nhỏ 100.000 view; video 8-75 phút; chống ăn may 10 (nhỏ x1,5, lớn x2).
-- ⭐ = đạt mức đột biến và từ 1,5 lần view thường (trung vị) của kênh; chỉ đánh dấu, không dùng để loại kênh.
+- **Không dùng số sub để lọc, chia nhóm hay xếp hạng**, chỉ hiện để tham khảo. Đánh giá bằng lượt view và nhịp đăng (`viewStats`, `viewScore`, `judge`).
+- Loại kênh nghỉ đăng quá 60 ngày hoặc từ 60 ngày mới có 1 video (lấy số nhỏ hơn giữa trung bình và trung vị). Ưu tiên không bỏ sót kênh tiềm năng.
+- Mặc định rút từ 10 kênh thật (`tests/kenh-that.js`): 365 ngày, video 8-75 phút, nổ từ 100.000 view, ít nhất 2 video nổ và 10% số video, lần gần nhất trong 180 ngày. 🌱 chớm nổi: từ 20.000 view và 5 lần view thường.
+- 3 nhóm theo view thường (trung vị): cao từ 1 triệu, vừa từ 100.000, thấp; mỗi nhóm 5 kênh, thiếu thì để thiếu. Thêm tối đa 5 kênh "cần xem lại" khi chưa chắc chủ đề.
+- ⭐ = video nổ và từ 1,5 lần view thường. Câu tìm ưu tiên chủ đề của video nổ (`breakouts`, `searchWords`), không theo số lần lặp.
 - Hashtag là đầu mối để suy ra từ khóa và chủ đề liên quan.
 - Tiết kiệm token: gom việc vào ít bước, không đọc lại cả file khi không cần.
 
